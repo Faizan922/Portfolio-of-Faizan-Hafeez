@@ -1,0 +1,3484 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEV / PORTFOLIO — Faizan Hafeez</title>
+  <!-- Google Fonts: Space Grotesk, Instrument Serif & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+          },
+          colors: {
+            bgBase: '#0B0B0F',
+            bgCard: '#13131A',
+            bgElevated: '#181822',
+            borderSubtle: '#22222E',
+            limeAccent: '#C6F932',
+            limeDim: '#B4F000',
+            coralAccent: '#FF6B5B',
+            textMuted: '#8B90A0',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-base: #0B0B0F;
+      --bg-card: #13131A;
+      --bg-elevated: #181822;
+      --border-subtle: #22222E;
+      --accent: #C6F932;
+      --coral: #FF6B5B;
+      --text-main: #F4F5F8;
+      --text-muted: #8B90A0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* =========================================================
+       DEV ERA SWITCHER THEMES (2026 Default / 1999 CRT / Blueprint CAD)
+       ========================================================= */
+    body[data-era="crt"] {
+      --bg-base: #030A04;
+      --bg-card: #061208;
+      --bg-elevated: #0A1D0D;
+      --border-subtle: #164A1E;
+      --accent: #39FF14;
+      --coral: #FFB000;
+      --text-main: #7CFF6B;
+      --text-muted: #389E34;
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+    body[data-era="crt"]::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 90;
+    }
+    body[data-era="crt"] * {
+      text-shadow: 0 0 4px rgba(57, 255, 20, 0.32);
+    }
+
+    body[data-era="blueprint"] {
+      --bg-base: #07172B;
+      --bg-card: #0B223E;
+      --bg-elevated: #102D52;
+      --border-subtle: #1D4B82;
+      --accent: #38BDF8;
+      --coral: #FBBF24;
+      --text-main: #E0F2FE;
+      --text-muted: #7DD3FC;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* =========================================================
+       X-RAY / DOM & CSS INSPECTOR MODE
+       ========================================================= */
+    body.xray-active section,
+    body.xray-active article,
+    body.xray-active header,
+    body.xray-active footer,
+    body.xray-active .dev-card,
+    body.xray-active .phone-frame {
+      outline: 1px dashed rgba(198, 249, 50, 0.45) !important;
+      outline-offset: -1px;
+    }
+    body.xray-active .grid {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .xray-hovered-el {
+      outline: 2px solid #FF6B5B !important;
+      box-shadow: 0 0 0 4px rgba(255, 107, 91, 0.16) !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #22222E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Background Constellation Canvas */
+    #constellation-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Custom Cursor Follower */
+    #cursor-glow {
+      position: fixed;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(198, 249, 50, 0.15) 0%, rgba(198, 249, 50, 0) 72%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(198, 249, 50, 0.65);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+    }
+    #cursor-ring::after {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #C6F932;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      #cursor-glow, #cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #C6F932 0%, #FFB84D 50%, #FF6B5B 100%);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Card Hover Glow & Border */
+    .dev-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease, background-color 0.35s ease;
+    }
+    .dev-card:hover {
+      border-color: rgba(198, 249, 50, 0.6);
+      box-shadow: 0 12px 40px -15px rgba(198, 249, 50, 0.14);
+    }
+
+    /* Tech Pill Tag */
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #A2A8B8;
+      transition: all 0.2s ease;
+    }
+    .tech-pill:hover {
+      border-color: rgba(198, 249, 50, 0.55);
+      color: #F4F5F8;
+    }
+
+    /* Waveform animation for Wavelength phone */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 0.95s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+    }
+
+    /* Phone Shell */
+    .phone-frame {
+      background: #14171F;
+      border: 6px solid #1E222D;
+      border-radius: 38px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .phone-frame:hover {
+      transform: translateY(-6px);
+      border-color: rgba(198, 249, 50, 0.5);
+    }
+    .phone-notch {
+      width: 96px;
+      height: 18px;
+      background: #0B0B0F;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      margin: 0 auto;
+    }
+
+    /* Architecture Simulator Packet Flow */
+    @keyframes packetSlide {
+      0% { left: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+    .sim-packet {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      animation: packetSlide linear forwards;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(6, 7, 10, 0.84);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body data-era="2026" class="antialiased selection:bg-[#C6F932] selection:text-[#0B0B0F]">
+
+  <!-- Top Scroll Progress Line -->
+  <div id="scroll-progress"></div>
+
+  <!-- Interactive Particle Constellation Background -->
+  <canvas id="constellation-canvas"></canvas>
+
+  <!-- Subtle Cursor Aura & Ring -->
+  <div id="cursor-glow" class="hidden md:block"></div>
+  <div id="cursor-ring" class="hidden md:flex"></div>
+
+  <!-- =========================================================
+       FLOATING X-RAY / DOM & CSS INSPECTOR HUD (Hidden unless toggled)
+       ========================================================= -->
+  <div id="xray-hud" class="hidden fixed top-20 left-4 z-50 w-72 rounded-xl bg-[#0B0B0F]/95 border border-[#C6F932] p-4 shadow-2xl font-mono text-[11px] backdrop-blur-md">
+    <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#22222E]">
+      <span class="text-[#C6F932] font-bold flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#C6F932] animate-ping"></span>
+        X-RAY INSPECTOR
+      </span>
+      <button onclick="toggleXrayMode()" class="text-gray-400 hover:text-white cursor-pointer">[ESC / ✕]</button>
+    </div>
+    <div class="grid grid-cols-3 gap-2 text-center mb-3">
+      <div class="p-1.5 rounded bg-[#13131A] border border-[#22222E]">
+        <p class="text-[9px] text-gray-400">FPS</p>
+        <p id="xray-fps" class="text-[#C6F932] font-bold">60</p>
+      </div>
+      <div class="p-1.5 rounded bg-[#13131A] border border-[#22222E]">
+        <p class="text-[9px] text-gray-400">DOM NODES</p>
+        <p id="xray-nodes" class="text-white font-bold">0</p>
+      </div>
+      <div class="p-1.5 rounded bg-[#13131A] border border-[#22222E]">
+        <p class="text-[9px] text-gray-400">VIEWPORT</p>
+        <p id="xray-vp" class="text-[#FF6B5B] font-bold">0×0</p>
+      </div>
+    </div>
+    <div class="p-2.5 rounded bg-[#13131A] border border-[#22222E] space-y-1">
+      <p class="text-[9px] uppercase text-gray-400">Hovered Target</p>
+      <p id="xray-tag" class="text-[#C6F932] font-semibold truncate">&lt;body&gt;</p>
+      <p id="xray-dims" class="text-gray-300 text-[10px]">Box: —</p>
+      <p id="xray-styles" class="text-gray-400 text-[10px] truncate">Display: block</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-[#0B0B0F]/85 backdrop-blur-md border-b border-[#1E212A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Left Logo + Live Lahore PKT Beacon -->
+      <div class="flex items-center gap-4">
+        <a href="#top" onclick="playUiClick()" class="flex items-center gap-2 group shrink-0">
+          <span class="text-[#C6F932] font-mono font-bold text-lg tracking-tighter group-hover:scale-110 transition-transform">&lt;/&gt;</span>
+          <span class="font-bold tracking-wider text-sm sm:text-base text-white">DEV</span>
+          <span class="text-[#6B7280] font-mono text-xs sm:text-sm tracking-widest">/ PORTFOLIO</span>
+        </a>
+        <div class="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#13131A] border border-[#22222E] font-mono text-[10px] text-[#8B90A0]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C6F932] animate-pulse"></span>
+          <span>LHR</span>
+          <span id="lahore-clock" class="text-white">10:18 PKT</span>
+        </div>
+      </div>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-[#D1D5DB]">
+        <a href="#work" onclick="playUiClick()" class="hover:text-[#C6F932] transition-colors flex items-start gap-0.5">
+          <span>Work</span>
+          <sup class="text-[9px] font-mono text-[#C6F932] font-semibold mt-0.5">01</sup>
+        </a>
+        <a href="#mobile" onclick="playUiClick()" class="hover:text-[#C6F932] transition-colors">Mobile</a>
+        <a href="#products" onclick="playUiClick()" class="hover:text-[#C6F932] transition-colors">Products</a>
+        <a href="#fit-analyzer" onclick="playUiClick()" class="hover:text-[#C6F932] transition-colors text-[#C6F932]">AI Fit</a>
+        <a href="#architecture-sim" onclick="playUiClick()" class="hover:text-[#C6F932] transition-colors">Telemetry</a>
+        <a href="#terminal" onclick="playUiClick()" class="hover:text-[#C6F932] transition-colors">Terminal</a>
+        <a href="#expertise" onclick="playUiClick()" class="hover:text-[#C6F932] transition-colors">Stack</a>
+        <a href="#about" onclick="playUiClick()" class="hover:text-[#C6F932] transition-colors">Journey</a>
+      </nav>
+
+      <!-- Right Micro-Controls: Era Switcher, X-Ray, Audio Synth, Let's talk -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Dev Era Switcher -->
+        <button
+          id="era-toggle-btn"
+          onclick="cycleDevEra()"
+          title="Switch Dev Era Theme (2026 / 1999 CRT / Blueprint)"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#13131A] border border-[#22222E] hover:border-[#C6F932] font-mono text-[10px] text-gray-300 hover:text-[#C6F932] transition-colors cursor-pointer"
+        >
+          <span class="text-[#C6F932]">◈</span>
+          <span id="era-label">2026</span>
+        </button>
+
+        <!-- X-Ray DOM Inspector Toggle -->
+        <button
+          id="xray-toggle-btn"
+          onclick="toggleXrayMode()"
+          title="Toggle X-Ray DOM & CSS Blueprint Inspector"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#13131A] border border-[#22222E] hover:border-[#C6F932] font-mono text-[10px] text-gray-300 hover:text-[#C6F932] transition-colors cursor-pointer"
+        >
+          <span>⊞</span>
+          <span class="hidden sm:inline">X-Ray</span>
+        </button>
+
+        <!-- Web Audio Soundscape Toggle -->
+        <button
+          id="audio-toggle-btn"
+          onclick="toggleAudioSynth()"
+          title="Toggle Procedural Web Audio UI Synth"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#13131A] border border-[#22222E] hover:border-[#C6F932] font-mono text-[10px] text-gray-400 transition-colors cursor-pointer"
+        >
+          <span id="audio-icon">🔇</span>
+          <span class="hidden md:inline" id="audio-label">SFX</span>
+        </button>
+
+        <button onclick="playUiClick(); openContactModal()" class="group inline-flex items-center gap-1.5 text-[13px] font-medium text-white pb-1 border-b border-[#3F4454] hover:border-[#C6F932] hover:text-[#C6F932] transition-colors cursor-pointer ml-1">
+          <span>Let's talk</span>
+          <span class="text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+        </button>
+
+        <button id="mobile-menu-btn" aria-label="Toggle menu" class="lg:hidden p-2 rounded-lg border border-[#22222E] text-gray-300 hover:text-[#C6F932] hover:border-[#C6F932]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-nav" class="hidden lg:hidden bg-[#0E1015] border-b border-[#22222E] px-6 py-4 space-y-3">
+      <div class="flex items-center justify-between pb-2 border-b border-[#1E212A]">
+        <button onclick="cycleDevEra()" class="font-mono text-xs text-[#C6F932]">◈ Era: <span id="mobile-era-label">2026</span></button>
+        <span id="mobile-lahore-clock" class="font-mono text-xs text-gray-400">10:18 PKT</span>
+      </div>
+      <a href="#work" onclick="closeMobileMenu()" class="block text-sm text-gray-200 hover:text-[#C6F932]">01 / Work</a>
+      <a href="#mobile" onclick="closeMobileMenu()" class="block text-sm text-gray-200 hover:text-[#C6F932]">02 / Mobile Apps</a>
+      <a href="#products" onclick="closeMobileMenu()" class="block text-sm text-gray-200 hover:text-[#C6F932]">03 / Products</a>
+      <a href="#fit-analyzer" onclick="closeMobileMenu()" class="block text-sm text-[#C6F932]">★ AI Recruiter Fit Analyzer</a>
+      <a href="#architecture-sim" onclick="closeMobileMenu()" class="block text-sm text-gray-200 hover:text-[#C6F932]">★ System Latency Simulator</a>
+      <a href="#terminal" onclick="closeMobileMenu()" class="block text-sm text-gray-200 hover:text-[#C6F932]">04 / Terminal</a>
+      <a href="#expertise" onclick="closeMobileMenu()" class="block text-sm text-gray-200 hover:text-[#C6F932]">05 / Grab My Stack</a>
+      <a href="#about" onclick="closeMobileMenu()" class="block text-sm text-gray-200 hover:text-[#C6F932]">08 / Journey</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- =========================================================
+         HERO SECTION (FAIZAN HAFEEZ)
+         ========================================================= -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-16 sm:pb-24 border-b border-[#1A1D26]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#13131A] border border-[#242834] mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#C6F932] animate-pulse"></span>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-[#C6F932]">AVAILABLE FOR SYSTEMS &amp; AI PRODUCTS</span>
+          </div>
+
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-[#8B90A0] mb-3">
+            FAIZAN HAFEEZ — FULL-STACK &amp; AI SOFTWARE DEVELOPER
+          </p>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight leading-[1.06] text-white">
+            Building crisp <span class="text-[#C6F932]">web systems,</span><br class="hidden sm:inline" />
+            interfaces &amp; smart tools.
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-[#9CA3AF] max-w-2xl leading-relaxed">
+            Full-stack software engineer crafting enterprise ASP.NET MVC &amp; PHP architectures, responsive product interfaces, and interactive developer experiences with clean, maintainable code.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#work" onclick="playUiClick()" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-[#C6F932] text-[#0B0B0F] font-semibold text-sm hover:bg-[#d4ff33] transition-all shadow-[0_0_25px_rgba(198,249,50,0.25)]">
+              <span>Explore Work</span>
+              <span class="font-mono">↓</span>
+            </a>
+            <a href="#fit-analyzer" onclick="playUiClick()" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#13131A] border border-[#C6F932]/50 text-[#C6F932] font-mono text-xs sm:text-sm hover:bg-[#C6F932] hover:text-[#0B0B0F] transition-colors">
+              <span>✦ AI Role Fit Analyzer</span>
+            </a>
+            <a href="#terminal" onclick="playUiClick()" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-[#13131A] border border-[#282C37] text-white font-mono text-xs sm:text-sm hover:border-[#C6F932] hover:text-[#C6F932] transition-colors">
+              <span class="text-[#C6F932]">&gt;_</span>
+              <span>Terminal</span>
+            </a>
+            <button onclick="playUiClick(); openCommandPalette()" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-transparent border border-[#22222E] text-[#8B90A0] font-mono text-xs hover:text-white hover:border-[#3A3F4E] transition-colors cursor-pointer">
+              <span>Palette</span>
+              <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-[#181822] border border-[#2B303E] text-gray-300">⌘ K</kbd>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Editorial Column -->
+        <div class="lg:col-span-4 lg:text-right flex flex-col lg:items-end justify-between space-y-6">
+          <div class="p-5 rounded-xl bg-[#13131A]/95 border border-[#22222E] text-left w-full max-w-sm">
+            <div class="flex items-center justify-between text-[11px] font-mono text-[#8B90A0] pb-3 border-b border-[#1E212B]">
+              <span>CORE STACK</span>
+              <span class="text-[#C6F932]">● PRODUCTION</span>
+            </div>
+            <div class="mt-3.5 flex flex-wrap gap-2">
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Bootstrap</span>
+              <span class="tech-pill">C#</span>
+              <span class="tech-pill">ASP.NET MVC</span>
+              <span class="tech-pill">PHP</span>
+            </div>
+          </div>
+
+          <p class="font-serif italic text-base sm:text-lg text-[#8B90A0]">
+            Engineered for precision, designed for delight.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         01 / SELECTED WEB WORK SECTION (#work)
+         ========================================================= -->
+    <section id="work" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-[#1A1D26]">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">01 / SELECTED WORK</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            Systems &amp; <span class="text-[#C6F932]">interfaces.</span>
+          </h2>
+        </div>
+        <div class="md:text-right">
+          <p class="text-sm text-[#9CA3AF]">Concept &amp; exploration builds.</p>
+          <p class="font-serif italic text-base text-[#7B8191] mt-0.5">Interactive UI &amp; architecture explorations — labeled as concepts.</p>
+        </div>
+      </div>
+
+      <!-- 2-Column Project Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+
+        <!-- CARD 01: Core / Operations -->
+        <article class="group flex flex-col">
+          <div class="flex items-center justify-between pb-3.5 mb-5 border-b border-[#22222E]">
+            <button onclick="playUiClick(); openProjectModal('core')" class="text-xs sm:text-[13px] font-medium text-white group-hover:text-[#C6F932] transition-colors cursor-pointer">
+              Explore concept
+            </button>
+            <button onclick="playUiClick(); openProjectModal('core')" aria-label="Explore Core Operations" class="text-xs text-[#9CA3AF] group-hover:text-[#C6F932] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all cursor-pointer">
+              ↗
+            </button>
+          </div>
+
+          <div onclick="playUiClick(); openProjectModal('core')" class="dev-card rounded-md p-5 sm:p-7 aspect-[16/10] flex items-center justify-center cursor-pointer overflow-hidden relative">
+            <div class="w-full h-full bg-[#F8FAFC] rounded-sm shadow-2xl p-4 sm:p-5 text-[#0F172A] flex flex-col justify-between overflow-hidden">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-[#0F172A]"></span>
+                  <span class="font-bold text-xs tracking-wider uppercase">CORE OPS</span>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-lime-200 text-slate-900 font-semibold">99.98% SLA</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 my-2">
+                <div class="p-2.5 rounded bg-slate-100 border border-slate-200">
+                  <p class="text-[9px] text-slate-500 uppercase">Active Queues</p>
+                  <p class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">1,420</p>
+                  <span class="text-[9px] text-emerald-600 font-semibold">+14.2%</span>
+                </div>
+                <div class="p-2.5 rounded bg-slate-100 border border-slate-200">
+                  <p class="text-[9px] text-slate-500 uppercase">Automation</p>
+                  <p class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">94.6%</p>
+                  <span class="text-[9px] text-emerald-600 font-semibold">Optimal</span>
+                </div>
+                <div class="p-2.5 rounded bg-slate-900 text-white">
+                  <p class="text-[9px] text-slate-400 uppercase">Throughput</p>
+                  <p class="text-base sm:text-lg font-extrabold text-[#C6F932] mt-0.5">38ms</p>
+                  <span class="text-[9px] text-slate-300">Avg latency</span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] bg-slate-100 px-2.5 py-1.5 rounded border border-slate-200">
+                  <span class="font-medium">Dispatch Pipeline #408</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#C6F932] text-slate-950 font-mono text-[9px] font-bold">SYNCED</span>
+                </div>
+                <div class="flex items-center justify-between text-[10px] bg-slate-100 px-2.5 py-1.5 rounded border border-slate-200">
+                  <span class="font-medium">Inventory Reconciliation</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white font-mono text-[9px]">RUNNING</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-[#7E8494]">01 / ENTERPRISE SYSTEM</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 border border-[#C6F932]/60 text-[#C6F932] rounded-sm">CONCEPT / EXPLORATION</span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-bold text-white tracking-tight">Core / Operations</h3>
+            <p class="mt-2 text-sm text-[#8B90A0] leading-relaxed">
+              Business management &amp; workflow automation platform engineered for real-time task orchestration and role-based reporting.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tech-pill">ASP.NET MVC</span>
+              <span class="tech-pill">C#</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 02: Wealth / Ledger -->
+        <article class="group flex flex-col">
+          <div class="flex items-center justify-between pb-3.5 mb-5 border-b border-[#22222E]">
+            <button onclick="playUiClick(); openProjectModal('wealth')" class="text-xs sm:text-[13px] font-medium text-white group-hover:text-[#C6F932] transition-colors cursor-pointer">
+              Explore concept
+            </button>
+            <button onclick="playUiClick(); openProjectModal('wealth')" aria-label="Explore Wealth Ledger" class="text-xs text-[#9CA3AF] group-hover:text-[#C6F932] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all cursor-pointer">
+              ↗
+            </button>
+          </div>
+
+          <div onclick="playUiClick(); openProjectModal('wealth')" class="dev-card rounded-md p-5 sm:p-7 aspect-[16/10] flex items-center justify-center cursor-pointer overflow-hidden relative">
+            <div class="w-full h-full bg-[#FFFFFF] rounded-sm shadow-2xl p-4 sm:p-5 text-[#0F172A] flex flex-col justify-between overflow-hidden">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <span class="font-bold text-xs tracking-wider uppercase">LEDGER PRO</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#FF6B5B]"></span>
+                  <span class="text-[10px] font-mono text-slate-500">AUM: $4.82M</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 my-2">
+                <div class="p-3 rounded bg-slate-50 border border-slate-200">
+                  <p class="text-[9px] text-slate-500">Net Yield (YTD)</p>
+                  <p class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">+18.4%</p>
+                  <div class="mt-2 h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full w-4/5 bg-[#B4F000]"></div>
+                  </div>
+                </div>
+                <div class="p-3 rounded bg-slate-50 border border-slate-200">
+                  <p class="text-[9px] text-slate-500">Client Accounts</p>
+                  <p class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">312</p>
+                  <div class="mt-2 h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full w-3/5 bg-[#FF6B5B]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <div class="h-8 rounded bg-[#C6F932]/80 flex items-center justify-center text-[10px] font-bold">Equities 52%</div>
+                <div class="h-8 rounded bg-[#FF6B5B]/85 text-white flex items-center justify-center text-[10px] font-bold">Fixed 31%</div>
+                <div class="h-8 rounded bg-slate-800 text-white flex items-center justify-center text-[10px] font-bold">Cash 17%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-[#7E8494]">02 / CLIENT PORTFOLIO</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 border border-[#C6F932]/60 text-[#C6F932] rounded-sm">CONCEPT / EXPLORATION</span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-bold text-white tracking-tight">Wealth / Ledger</h3>
+            <p class="mt-2 text-sm text-[#8B90A0] leading-relaxed">
+              Financial advisor client portfolio &amp; relational analytics system with interactive asset allocation breakdowns and audit trails.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 03: Commerce / Shelf (Interactive Mini Storefront + Cart Total) -->
+        <article class="group flex flex-col">
+          <div class="flex items-center justify-between pb-3.5 mb-5 border-b border-[#22222E]">
+            <button onclick="playUiClick(); openProjectModal('shelf')" class="text-xs sm:text-[13px] font-medium text-white group-hover:text-[#C6F932] transition-colors cursor-pointer">
+              Explore concept
+            </button>
+            <button onclick="playUiClick(); openProjectModal('shelf')" aria-label="Explore Commerce Shelf" class="text-xs text-[#9CA3AF] group-hover:text-[#C6F932] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all cursor-pointer">
+              ↗
+            </button>
+          </div>
+
+          <div class="dev-card rounded-md p-5 sm:p-7 aspect-[16/10] flex items-center justify-center overflow-hidden relative">
+            <div class="w-full h-full bg-[#FFFFFF] rounded-sm shadow-2xl p-3.5 sm:p-4 text-[#111827] flex flex-col overflow-hidden">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-xs tracking-wider uppercase text-slate-900">SHELF</span>
+                <div class="flex items-center gap-2 text-[10px] text-slate-500">
+                  <button onclick="clearShelfCart()" id="shelf-cart-badge" title="Click to reset cart" class="font-mono bg-slate-900 text-[#C6F932] px-2 py-0.5 rounded font-semibold cursor-pointer">Cart (0 · $0)</button>
+                  <span>▽ Filter</span>
+                </div>
+              </div>
+
+              <input
+                id="shelf-search"
+                type="text"
+                placeholder="Search products..."
+                oninput="filterShelfProducts()"
+                class="w-full text-[11px] bg-slate-100 border border-slate-200 rounded px-2.5 py-1.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-slate-900 mb-2"
+              />
+
+              <div class="flex items-center gap-1.5 mb-2.5">
+                <button onclick="playUiClick(); setShelfCategory('All', this)" class="shelf-filter-btn px-2 py-0.5 text-[10px] font-semibold rounded bg-slate-900 text-white cursor-pointer">All</button>
+                <button onclick="playUiClick(); setShelfCategory('New', this)" class="shelf-filter-btn px-2 py-0.5 text-[10px] font-medium rounded border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer">New</button>
+                <button onclick="playUiClick(); setShelfCategory('Sale', this)" class="shelf-filter-btn px-2 py-0.5 text-[10px] font-medium rounded border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer">Sale</button>
+              </div>
+
+              <div id="shelf-grid" class="grid grid-cols-2 gap-2 flex-1 overflow-y-auto pr-0.5"></div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-[#7E8494]">03 / E-COMMERCE CONCEPT</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 border border-[#C6F932]/60 text-[#C6F932] rounded-sm">CONCEPT / EXPLORATION</span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-bold text-white tracking-tight">Commerce / Shelf</h3>
+            <p class="mt-2 text-sm text-[#8B90A0] leading-relaxed">
+              A storefront concept with product grids, filters, and a frictionless cart flow. Search, filter, or add items right inside the preview.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tech-pill">PHP</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">CSS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 04: Insight / Analytics (Interactive Timeframe Switcher 7D/30D/90D) -->
+        <article class="group flex flex-col">
+          <div class="flex items-center justify-between pb-3.5 mb-5 border-b border-[#22222E]">
+            <button onclick="playUiClick(); openProjectModal('insight')" class="text-xs sm:text-[13px] font-medium text-white group-hover:text-[#C6F932] transition-colors cursor-pointer">
+              Explore concept
+            </button>
+            <button onclick="playUiClick(); openProjectModal('insight')" aria-label="Explore Insight Analytics" class="text-xs text-[#9CA3AF] group-hover:text-[#C6F932] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all cursor-pointer">
+              ↗
+            </button>
+          </div>
+
+          <div class="dev-card rounded-md p-5 sm:p-7 aspect-[16/10] flex items-center justify-center overflow-hidden relative">
+            <div class="w-[94%] h-[92%] bg-[#FFFFFF] rounded-sm shadow-2xl p-4 sm:p-5 text-[#111827] flex flex-col justify-between transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-xs tracking-wider uppercase text-slate-900">INSIGHT</span>
+                <div class="flex items-center gap-1">
+                  <button onclick="playUiClick(); setInsightRange('7D', this)" class="insight-range-btn px-1.5 py-0.5 text-[9px] font-mono font-bold rounded bg-slate-900 text-white cursor-pointer">7D</button>
+                  <button onclick="playUiClick(); setInsightRange('30D', this)" class="insight-range-btn px-1.5 py-0.5 text-[9px] font-mono font-semibold rounded bg-slate-100 text-slate-600 cursor-pointer">30D</button>
+                  <button onclick="playUiClick(); setInsightRange('90D', this)" class="insight-range-btn px-1.5 py-0.5 text-[9px] font-mono font-semibold rounded bg-slate-100 text-slate-600 cursor-pointer">90D</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 my-2">
+                <div class="bg-[#F3F4F8] p-2.5 rounded-sm">
+                  <p class="text-[9px] text-slate-500">Visitors</p>
+                  <p id="insight-visitors" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight mt-0.5">24.8k</p>
+                  <p id="insight-visitors-delta" class="text-[9px] font-semibold text-emerald-600 mt-0.5">+12%</p>
+                </div>
+                <div class="bg-[#F3F4F8] p-2.5 rounded-sm">
+                  <p class="text-[9px] text-slate-500">Revenue</p>
+                  <p id="insight-revenue" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight mt-0.5">$3.2k</p>
+                  <p id="insight-revenue-delta" class="text-[9px] font-semibold text-emerald-600 mt-0.5">+8%</p>
+                </div>
+              </div>
+
+              <div id="insight-bars" class="flex items-end gap-1.5 h-12 sm:h-14 pt-1">
+                <div class="flex-1 bg-[#B9F527] h-[45%] rounded-t-[2px] transition-all duration-300"></div>
+                <div class="flex-1 bg-[#B9F527] h-[68%] rounded-t-[2px] transition-all duration-300"></div>
+                <div class="flex-1 bg-[#B9F527] h-[62%] rounded-t-[2px] transition-all duration-300"></div>
+                <div class="flex-1 bg-[#B9F527] h-[85%] rounded-t-[2px] transition-all duration-300"></div>
+                <div class="flex-1 bg-[#B9F527] h-[75%] rounded-t-[2px] transition-all duration-300"></div>
+                <div class="flex-1 bg-[#B9F527] h-[95%] rounded-t-[2px] transition-all duration-300"></div>
+                <div class="flex-1 bg-[#B9F527] h-[82%] rounded-t-[2px] transition-all duration-300"></div>
+                <div class="flex-1 bg-[#B9F527] h-[100%] rounded-t-[2px] transition-all duration-300"></div>
+              </div>
+
+              <div class="space-y-1 pt-2 border-t border-slate-100 text-[9px] text-slate-600 font-medium">
+                <div class="flex justify-between"><span>Direct</span><span id="insight-direct" class="font-bold text-slate-900">42%</span></div>
+                <div class="flex justify-between"><span>Search</span><span id="insight-search" class="font-bold text-slate-900">31%</span></div>
+                <div class="flex justify-between"><span>Referral</span><span id="insight-referral" class="font-bold text-slate-900">27%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-[#7E8494]">04 / DATA DASHBOARD CONCEPT</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 border border-[#C6F932]/60 text-[#C6F932] rounded-sm">CONCEPT / EXPLORATION</span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-bold text-white tracking-tight">Insight / Analytics</h3>
+            <p class="mt-2 text-sm text-[#8B90A0] leading-relaxed">
+              An analytics concept turning raw events into clear charts and live metrics. Switch 7D / 30D / 90D directly inside the dashboard.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tech-pill">ASP.NET</span>
+              <span class="tech-pill">C#</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 / MOBILE CONCEPTS SECTION (#mobile — "Apps in your pocket.")
+         ========================================================= -->
+    <section id="mobile" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-[#1A1D26]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">02 / MOBILE CONCEPTS</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            Apps in your <span class="text-[#C6F932]">pocket.</span>
+          </h2>
+        </div>
+        <div class="md:text-right">
+          <p class="text-sm text-[#9CA3AF]">Interactive mobile concept / exploration screens.</p>
+          <p class="font-serif italic text-base text-[#7B8191] mt-0.5">Tap inside any phone screen to interact.</p>
+        </div>
+      </div>
+
+      <!-- Row 1: 3 Interactive iPhone Mockups -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-10 items-start">
+
+        <!-- Phone 01: PulseFit (Clickable Ring + Step Logger) -->
+        <div class="flex flex-col items-center text-center">
+          <div class="phone-frame w-[250px] sm:w-[264px] h-[510px] bg-gradient-to-b from-[#131C14] to-[#0E1310] flex flex-col justify-between p-4 text-left">
+            <div>
+              <div class="phone-notch -mt-4 mb-2"></div>
+              <div class="flex justify-between items-center text-[10px] font-semibold text-white/80 px-1">
+                <span>9:41</span>
+                <span>••• 100%</span>
+              </div>
+              <div class="mt-4 px-1 flex items-center justify-between">
+                <div>
+                  <h4 class="text-base font-bold text-white">PulseFit</h4>
+                  <p class="text-[10px] text-gray-400">Tap ring to log +500 steps</p>
+                </div>
+                <button onclick="logPulseFitStep()" class="px-2 py-1 rounded bg-[#C6F932]/20 text-[#C6F932] font-mono text-[9px] font-bold hover:bg-[#C6F932] hover:text-black transition-colors cursor-pointer">+500</button>
+              </div>
+            </div>
+
+            <!-- Interactive Progress Ring -->
+            <div class="flex flex-col items-center my-2">
+              <button onclick="logPulseFitStep()" class="relative w-28 h-28 flex items-center justify-center cursor-pointer group" title="Tap to add activity">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" stroke="#232E24" stroke-width="8" fill="none" />
+                  <circle id="pulsefit-ring" cx="50" cy="50" r="40" stroke="#C6F932" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="251.2" stroke-dashoffset="70.3" style="transition: stroke-dashoffset 0.35s ease;" />
+                </svg>
+                <span id="pulsefit-pct" class="absolute text-lg font-extrabold text-white group-hover:text-[#C6F932]">72%</span>
+              </button>
+              <div class="w-full flex justify-between text-[10px] text-gray-400 px-2 mt-3">
+                <span>Steps <strong id="pulsefit-steps" class="text-white">8.4k</strong></span>
+                <span>Cal <strong id="pulsefit-cal" class="text-white">320</strong></span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-end gap-1.5 h-14 px-1 mb-5">
+                <div class="flex-1 bg-[#B4F000] h-[45%] rounded-t"></div>
+                <div class="flex-1 bg-[#B4F000] h-[65%] rounded-t"></div>
+                <div class="flex-1 bg-[#B4F000] h-[85%] rounded-t"></div>
+                <div class="flex-1 bg-[#B4F000] h-[72%] rounded-t"></div>
+                <div class="flex-1 bg-[#B4F000] h-[95%] rounded-t"></div>
+                <div class="flex-1 bg-[#B4F000] h-[60%] rounded-t"></div>
+              </div>
+              <div class="flex justify-around items-center pt-2 border-t border-white/5">
+                <span class="w-4 h-4 rounded bg-[#C6F932]"></span>
+                <span class="w-4 h-4 rounded bg-white/15"></span>
+                <span class="w-4 h-4 rounded bg-white/15"></span>
+                <span class="w-4 h-4 rounded bg-white/15"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 max-w-xs">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">01 / FITNESS CONCEPT / EXPLORATION</p>
+            <h3 class="text-xl font-bold text-white mt-1.5">PulseFit</h3>
+            <p class="text-xs sm:text-[13px] text-[#8B90A0] mt-2 leading-relaxed">
+              A fitness companion concept that tracks workouts, rings, and daily activity at a glance.
+            </p>
+          </div>
+        </div>
+
+        <!-- Phone 02: Coinly (Interactive Expense / Income Simulator) -->
+        <div class="flex flex-col items-center text-center">
+          <div class="phone-frame w-[250px] sm:w-[264px] h-[510px] bg-gradient-to-b from-[#161722] to-[#11121A] flex flex-col justify-between p-4 text-left">
+            <div>
+              <div class="phone-notch -mt-4 mb-2"></div>
+              <div class="flex justify-between items-center text-[10px] font-semibold text-white/80 px-1">
+                <span>9:41</span>
+                <span>••• 100%</span>
+              </div>
+              <div class="mt-4 px-1 flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] text-gray-400">Total balance</p>
+                  <h4 id="coinly-balance" class="text-2xl font-extrabold text-white tracking-tight mt-0.5">$12,480</h4>
+                </div>
+                <div class="flex gap-1">
+                  <button onclick="updateCoinly(-45)" title="Simulate Expense" class="px-2 py-1 rounded bg-[#FF6B5B]/20 text-[#FF6B5B] font-mono text-[9px] font-bold hover:bg-[#FF6B5B] hover:text-white cursor-pointer">-$45</button>
+                  <button onclick="updateCoinly(250)" title="Simulate Income" class="px-2 py-1 rounded bg-[#C6F932]/20 text-[#C6F932] font-mono text-[9px] font-bold hover:bg-[#C6F932] hover:text-black cursor-pointer">+$250</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 my-2">
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] text-gray-400">Spotify</p>
+                  <p class="text-xs font-bold text-white mt-0.5">-$9.99</p>
+                </div>
+                <span class="text-[9px] font-mono text-gray-500">SUBSCRIPTION</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] text-gray-400">Salary</p>
+                  <p class="text-xs font-bold text-[#C6F932] mt-0.5">+$3,200</p>
+                </div>
+                <span class="text-[9px] font-mono text-[#C6F932]">DEPOSIT</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-end gap-1.5 h-14 px-1 mb-5">
+                <div class="flex-1 bg-[#E55B5B] h-[48%] rounded-t"></div>
+                <div class="flex-1 bg-[#E55B5B] h-[74%] rounded-t"></div>
+                <div class="flex-1 bg-[#E55B5B] h-[62%] rounded-t"></div>
+                <div class="flex-1 bg-[#E55B5B] h-[92%] rounded-t"></div>
+                <div class="flex-1 bg-[#E55B5B] h-[68%] rounded-t"></div>
+                <div class="flex-1 bg-[#E55B5B] h-[80%] rounded-t"></div>
+              </div>
+              <div class="flex justify-around items-center pt-2 border-t border-white/5">
+                <span class="w-4 h-4 rounded bg-[#FF6B5B]"></span>
+                <span class="w-4 h-4 rounded bg-white/15"></span>
+                <span class="w-4 h-4 rounded bg-white/15"></span>
+                <span class="w-4 h-4 rounded bg-white/15"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 max-w-xs">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">02 / FINANCE CONCEPT / EXPLORATION</p>
+            <h3 class="text-xl font-bold text-white mt-1.5">Coinly</h3>
+            <p class="text-xs sm:text-[13px] text-[#8B90A0] mt-2 leading-relaxed">
+              A personal finance concept that turns balances, spending, and budgets into a calm, clear view.
+            </p>
+          </div>
+        </div>
+
+        <!-- Phone 03: Plateful (Interactive Pizza Order & Promo Claim) -->
+        <div class="flex flex-col items-center text-center">
+          <div class="phone-frame w-[250px] sm:w-[264px] h-[510px] bg-gradient-to-b from-[#211514] to-[#151010] flex flex-col justify-between p-4 text-left">
+            <div>
+              <div class="phone-notch -mt-4 mb-2"></div>
+              <div class="flex justify-between items-center text-[10px] font-semibold text-white/80 px-1">
+                <span>9:41</span>
+                <span>••• 100%</span>
+              </div>
+              <div class="mt-4 px-1 flex items-center justify-between">
+                <div>
+                  <h4 class="text-base font-bold text-white">Plateful</h4>
+                  <p class="text-[10px] text-gray-400">Deliver to home</p>
+                </div>
+                <span id="plateful-bag" class="font-mono text-[9px] px-2 py-0.5 rounded bg-white/10 text-[#C6F932]">Bag: 0</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 my-2">
+              <button onclick="claimPlatefulPromo(this)" class="w-full h-24 rounded-2xl bg-gradient-to-r from-[#FF655B] to-[#FF8E63] flex items-center justify-center p-3 text-center shadow-lg hover:brightness-110 transition-all cursor-pointer">
+                <span class="text-[11px] font-extrabold tracking-wide text-white uppercase">50% OFF FIRST ORDER</span>
+              </button>
+
+              <div class="space-y-2.5 pt-1">
+                <button onclick="orderPlatefulItem('Margherita')" class="w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer text-left">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs">🍕</span>
+                    <div>
+                      <p class="text-[11px] font-semibold text-white leading-none">Margherita</p>
+                      <p class="text-[9px] text-gray-400 mt-1">Classic cheese</p>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-bold text-[#C6F932]">$8.99</span>
+                </button>
+
+                <button onclick="orderPlatefulItem('Pepperoni')" class="w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer text-left">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs">🍕</span>
+                    <div>
+                      <p class="text-[11px] font-semibold text-white leading-none">Pepperoni</p>
+                      <p class="text-[9px] text-gray-400 mt-1">Double topping</p>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-bold text-[#C6F932]">$11.99</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex justify-around items-center pt-2 border-t border-white/5">
+              <span class="w-4 h-4 rounded bg-[#FF6B5B]"></span>
+              <span class="w-4 h-4 rounded bg-white/15"></span>
+              <span class="w-4 h-4 rounded bg-white/15"></span>
+              <span class="w-4 h-4 rounded bg-white/15"></span>
+            </div>
+          </div>
+
+          <div class="mt-7 max-w-xs">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">03 / FOOD DELIVERY CONCEPT / EXPLORATION</p>
+            <h3 class="text-xl font-bold text-white mt-1.5">Plateful</h3>
+            <p class="text-xs sm:text-[13px] text-[#8B90A0] mt-2 leading-relaxed">
+              A food ordering concept with a featured deal, a clean menu, and a one-tap checkout flow.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: 2 iPhone Mockups (Wavelength with Real Web Audio Synth + Trailmark) -->
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 max-w-4xl mx-auto items-start">
+
+        <!-- Phone 04: Wavelength -->
+        <div class="flex flex-col items-center text-center">
+          <div id="wavelength-phone" class="phone-frame w-[250px] sm:w-[264px] h-[510px] bg-gradient-to-b from-[#171824] to-[#10111A] flex flex-col justify-between p-4 text-left">
+            <div>
+              <div class="phone-notch -mt-4 mb-2"></div>
+              <div class="flex justify-between items-center text-[10px] font-semibold text-white/80 px-1">
+                <span>9:41</span>
+                <span>••• 100%</span>
+              </div>
+              <div class="flex items-center justify-between mt-4 px-1">
+                <p class="text-[9px] font-mono uppercase tracking-widest text-gray-400">NOW PLAYING</p>
+                <span id="wavelength-synth-tag" class="text-[8px] font-mono text-[#C6F932]">SYNTH READY</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center my-1">
+              <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-[#C6F932] via-[#E5B84B] to-[#FF6B5B] shadow-xl"></div>
+              <div class="w-full mt-4 px-1">
+                <h4 id="wavelength-track" class="text-sm font-bold text-white">Midnight Drive</h4>
+                <p id="wavelength-artist" class="text-[10px] text-gray-400">Neon Coast · Ambient Synth</p>
+              </div>
+
+              <div class="w-full flex items-end justify-between gap-1 h-9 px-1 mt-4">
+                <span class="eq-bar flex-1 bg-[#B4F000] h-5 rounded-full" style="animation-delay: 0.0s"></span>
+                <span class="eq-bar flex-1 bg-[#B4F000] h-8 rounded-full" style="animation-delay: 0.15s"></span>
+                <span class="eq-bar flex-1 bg-[#B4F000] h-6 rounded-full" style="animation-delay: 0.3s"></span>
+                <span class="eq-bar flex-1 bg-[#B4F000] h-9 rounded-full" style="animation-delay: 0.1s"></span>
+                <span class="eq-bar flex-1 bg-[#B4F000] h-5 rounded-full" style="animation-delay: 0.4s"></span>
+                <span class="eq-bar flex-1 bg-[#B4F000] h-7 rounded-full" style="animation-delay: 0.2s"></span>
+                <span class="eq-bar flex-1 bg-[#B4F000] h-4 rounded-full" style="animation-delay: 0.35s"></span>
+                <span class="eq-bar flex-1 bg-[#B4F000] h-8 rounded-full" style="animation-delay: 0.05s"></span>
+                <span class="eq-bar flex-1 bg-[#B4F000] h-6 rounded-full" style="animation-delay: 0.25s"></span>
+                <span class="eq-bar flex-1 bg-[#B4F000] h-7 rounded-full" style="animation-delay: 0.45s"></span>
+              </div>
+
+              <div class="w-full flex justify-between text-[8px] font-mono text-gray-500 px-1 mt-1">
+                <span>1:24</span>
+                <span>3:42</span>
+              </div>
+
+              <div class="flex items-center justify-center gap-5 mt-2">
+                <button onclick="switchWavelengthTrack(-1)" class="text-gray-400 hover:text-white text-xs cursor-pointer">⏮</button>
+                <button onclick="toggleWavelengthPlay()" id="wavelength-play-btn" aria-label="Play or Pause" class="w-9 h-9 rounded-full bg-[#C6F932] text-[#0B0B0F] flex items-center justify-center text-xs font-bold shadow-md hover:scale-105 transition-transform cursor-pointer">
+                  ❚❚
+                </button>
+                <button onclick="switchWavelengthTrack(1)" class="text-gray-400 hover:text-white text-xs cursor-pointer">⏭</button>
+              </div>
+            </div>
+
+            <div class="flex justify-around items-center pt-2 border-t border-white/5">
+              <span class="w-4 h-4 rounded bg-[#C6F932]"></span>
+              <span class="w-4 h-4 rounded bg-white/15"></span>
+              <span class="w-4 h-4 rounded bg-white/15"></span>
+              <span class="w-4 h-4 rounded bg-white/15"></span>
+            </div>
+          </div>
+
+          <div class="mt-7 max-w-xs">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">04 / MUSIC CONCEPT / EXPLORATION</p>
+            <h3 class="text-xl font-bold text-white mt-1.5">Wavelength</h3>
+            <p class="text-xs sm:text-[13px] text-[#8B90A0] mt-2 leading-relaxed">
+              A music player concept with live Web Audio synth chords, queue switching, and animated waveform bars.
+            </p>
+            <div class="mt-3.5 flex justify-center flex-wrap gap-1.5">
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">CSS</span>
+              <span class="tech-pill">Web Audio</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone 05: Trailmark (Interactive Destination Switcher) -->
+        <div class="flex flex-col items-center text-center">
+          <div class="phone-frame w-[250px] sm:w-[264px] h-[510px] bg-gradient-to-b from-[#131E20] to-[#0E1517] flex flex-col justify-between p-4 text-left transform -rotate-2 hover:rotate-0">
+            <div>
+              <div class="phone-notch -mt-4 mb-2"></div>
+              <div class="flex justify-between items-center text-[10px] font-semibold text-white/80 px-1">
+                <span>9:41</span>
+                <span>••• 100%</span>
+              </div>
+              <div class="mt-4 px-1">
+                <h4 class="text-base font-bold text-white">Explore</h4>
+                <p class="text-[10px] text-gray-400">Tap destination to preview</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 my-2">
+              <div id="trailmark-hero" class="h-24 rounded-2xl bg-gradient-to-r from-[#FF655B] to-[#FF8E63] p-3.5 flex flex-col justify-end shadow-lg transition-all">
+                <p id="trailmark-city" class="text-sm font-bold text-white leading-tight">Lisbon</p>
+                <p id="trailmark-days" class="text-[10px] text-white/90">5 days · Coastal &amp; Tram 28</p>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                <button onclick="selectTrailmarkCity('Tokyo', '7 days · Spring & Shibuya', 'from-[#6366F1] to-[#EC4899]')" class="w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer text-left">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs">🗼</span>
+                    <div>
+                      <p class="text-[11px] font-semibold text-white leading-none">Tokyo</p>
+                      <p class="text-[9px] text-gray-400 mt-1">7 days · Spring</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-[#C6F932]">★ 4.9</span>
+                </button>
+
+                <button onclick="selectTrailmarkCity('Reykjavik', '4 days · Aurora & Thermal', 'from-[#0EA5E9] to-[#10B981]')" class="w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer text-left">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs">🌌</span>
+                    <div>
+                      <p class="text-[11px] font-semibold text-white leading-none">Reykjavik</p>
+                      <p class="text-[9px] text-gray-400 mt-1">4 days · Winter</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-[#C6F932]">★ 4.8</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex justify-around items-center pt-2 border-t border-white/5">
+              <span class="w-4 h-4 rounded bg-[#FF6B5B]"></span>
+              <span class="w-4 h-4 rounded bg-white/15"></span>
+              <span class="w-4 h-4 rounded bg-white/15"></span>
+              <span class="w-4 h-4 rounded bg-white/15"></span>
+            </div>
+          </div>
+
+          <div class="mt-7 max-w-xs">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">05 / TRAVEL CONCEPT / EXPLORATION</p>
+            <h3 class="text-xl font-bold text-white mt-1.5">Trailmark</h3>
+            <p class="text-xs sm:text-[13px] text-[#8B90A0] mt-2 leading-relaxed">
+              A travel concept for discovering destinations, saving trips, and tracking itineraries.
+            </p>
+            <div class="mt-3.5 flex justify-center flex-wrap gap-1.5">
+              <span class="tech-pill">C#</span>
+              <span class="tech-pill">ASP.NET</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 / PRODUCTS SECTION (#products — "Small things I made.")
+         ========================================================= -->
+    <section id="products" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">03 / PRODUCTS</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            Small things I <span class="text-[#C6F932]">made.</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-4 md:text-right">
+          <div>
+            <p class="text-sm text-[#9CA3AF]">Concept &amp; exploration tools, kits, and templates.</p>
+            <p class="font-serif italic text-base text-[#7B8191] mt-0.5">Interactive live tools you can test now.</p>
+          </div>
+          <span class="text-[#C6F932] text-lg hidden sm:inline">↗</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Product P1: Gridsmith -->
+        <div class="dev-card rounded-sm flex flex-col justify-between group">
+          <div class="p-6 sm:p-7 border-b border-[#1E212B] flex items-center justify-between">
+            <div class="w-10 h-10 rounded bg-[#181822] border border-[#262A36] flex items-center justify-center text-[#C6F932]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+              </svg>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-[#C6F932]/60 text-[#C6F932] rounded-sm">
+              INTERACTIVE TOOL
+            </span>
+          </div>
+
+          <div class="p-6 sm:p-7 flex-1">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">P1 / TOOL</p>
+            <h3 class="text-2xl font-bold text-white mt-2">Gridsmith</h3>
+            <p class="font-serif italic text-base text-[#C6F932] mt-1">CSS grid generator</p>
+            <p class="mt-4 text-sm text-[#8B90A0] leading-relaxed">
+              A visual grid layout builder that exports clean, copy-paste CSS. Configure columns, gaps, and areas visually.
+            </p>
+          </div>
+
+          <div class="px-6 sm:px-7 py-4 border-t border-[#1E212B] flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+            <button onclick="playUiClick(); openGridsmithModal()" class="inline-flex items-center gap-1.5 text-xs font-medium text-white group-hover:text-[#C6F932] transition-colors cursor-pointer shrink-0">
+              <span>Launch builder</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product P2: Limekit -->
+        <div class="dev-card rounded-sm flex flex-col justify-between group">
+          <div class="p-6 sm:p-7 border-b border-[#1E212B] flex items-center justify-between">
+            <div class="w-10 h-10 rounded bg-[#181822] border border-[#262A36] flex items-center justify-center text-[#C6F932]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-[#C6F932]/60 text-[#C6F932] rounded-sm">
+              LIVE KIT
+            </span>
+          </div>
+
+          <div class="p-6 sm:p-7 flex-1">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">P2 / UI-KIT</p>
+            <h3 class="text-2xl font-bold text-white mt-2">Limekit</h3>
+            <p class="font-serif italic text-base text-[#C6F932] mt-1">UI component kit</p>
+            <p class="mt-4 text-sm text-[#8B90A0] leading-relaxed">
+              A minimal dark-mode component kit — buttons, inputs, cards, and toggles themed around an electric-lime accent.
+            </p>
+          </div>
+
+          <div class="px-6 sm:px-7 py-4 border-t border-[#1E212B] flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+            </div>
+            <button onclick="playUiClick(); openLimekitModal()" class="inline-flex items-center gap-1.5 text-xs font-medium text-white group-hover:text-[#C6F932] transition-colors cursor-pointer shrink-0">
+              <span>Inspect kit</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product P3: Pagefold -->
+        <div class="dev-card rounded-sm flex flex-col justify-between group">
+          <div class="p-6 sm:p-7 border-b border-[#1E212B] flex items-center justify-between">
+            <div class="w-10 h-10 rounded bg-[#181822] border border-[#262A36] flex items-center justify-center text-[#C6F932]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 10a1 1 0 011-1h6a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+              </svg>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-[#C6F932]/60 text-[#C6F932] rounded-sm">
+              LIVE CONCEPT
+            </span>
+          </div>
+
+          <div class="p-6 sm:p-7 flex-1">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">P3 / TEMPLATE</p>
+            <h3 class="text-2xl font-bold text-white mt-2">Pagefold</h3>
+            <p class="font-serif italic text-base text-[#C6F932] mt-1">Landing page template</p>
+            <p class="mt-4 text-sm text-[#8B90A0] leading-relaxed">
+              A responsive landing template with a hero, feature grid, and contact section. Drop in copy and ship.
+            </p>
+          </div>
+
+          <div class="px-6 sm:px-7 py-4 border-t border-[#1E212B] flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+            <button onclick="playUiClick(); openProductModal('pagefold')" class="inline-flex items-center gap-1.5 text-xs font-medium text-white group-hover:text-[#C6F932] transition-colors cursor-pointer shrink-0">
+              <span>View concept</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product P4: Snipnet -->
+        <div class="dev-card rounded-sm flex flex-col justify-between group">
+          <div class="p-6 sm:p-7 border-b border-[#1E212B] flex items-center justify-between">
+            <div class="w-10 h-10 rounded bg-[#181822] border border-[#262A36] flex items-center justify-center text-[#C6F932]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+              </svg>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-[#C6F932]/60 text-[#C6F932] rounded-sm">
+              LIVE CONCEPT
+            </span>
+          </div>
+
+          <div class="p-6 sm:p-7 flex-1">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">P4 / PLUGIN</p>
+            <h3 class="text-2xl font-bold text-white mt-2">Snipnet</h3>
+            <p class="font-serif italic text-base text-[#C6F932] mt-1">Code snippet vault</p>
+            <p class="mt-4 text-sm text-[#8B90A0] leading-relaxed">
+              A local-first snippet manager concept with search, tags, and syntax-highlighted previews.
+            </p>
+          </div>
+
+          <div class="px-6 sm:px-7 py-4 border-t border-[#1E212B] flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">CSS</span>
+            </div>
+            <button onclick="playUiClick(); openProductModal('snipnet')" class="inline-flex items-center gap-1.5 text-xs font-medium text-white group-hover:text-[#C6F932] transition-colors cursor-pointer shrink-0">
+              <span>View concept</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STATS BAND (7+ / 50+ / 100% / 24/7)
+         ========================================================= -->
+    <section id="stats-band" class="w-full bg-[#13131A]/90 border-y border-[#1E212B]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-16 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div>
+          <p class="text-4xl sm:text-5xl font-extrabold text-[#C6F932] tracking-tight"><span class="stat-counter" data-target="7">7</span>+</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B90A0] mt-2.5">TECHNOLOGIES</p>
+        </div>
+        <div>
+          <p class="text-4xl sm:text-5xl font-extrabold text-[#C6F932] tracking-tight"><span class="stat-counter" data-target="50">50</span>+</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B90A0] mt-2.5">CONCEPTS SHIPPED</p>
+        </div>
+        <div>
+          <p class="text-4xl sm:text-5xl font-extrabold text-[#C6F932] tracking-tight"><span class="stat-counter" data-target="100">100</span>%</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B90A0] mt-2.5">COMMITMENT</p>
+        </div>
+        <div>
+          <p class="text-4xl sm:text-5xl font-extrabold text-[#C6F932] tracking-tight">24/7</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B90A0] mt-2.5">AVAILABILITY</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ★ NEW FEATURE 1: AI RECRUITER & CLIENT FIT ANALYZER
+         ========================================================= -->
+    <section id="fit-analyzer" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-[#1A1D26]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">— EXCLUSIVE / AI MATCH ENGINE</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            AI Recruiter &amp; <span class="text-[#C6F932]">Client Fit Analyzer.</span>
+          </h2>
+        </div>
+        <div class="md:text-right">
+          <p class="text-sm text-[#9CA3AF]">Paste any job description or project brief.</p>
+          <p class="font-serif italic text-base text-[#7B8191] mt-0.5">Instant stack scoring &amp; tailored proposal generator.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left Input Column -->
+        <div class="lg:col-span-6 dev-card rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#8B90A0]">1-CLICK SAMPLE BRIEFS</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="playUiClick(); loadFitPreset('saas')" class="px-2.5 py-1 rounded bg-[#181822] border border-[#2A2E39] hover:border-[#C6F932] font-mono text-[10px] text-gray-200 hover:text-[#C6F932] cursor-pointer">SaaS MVP Engineer</button>
+                <button onclick="playUiClick(); loadFitPreset('aspnet')" class="px-2.5 py-1 rounded bg-[#181822] border border-[#2A2E39] hover:border-[#C6F932] font-mono text-[10px] text-gray-200 hover:text-[#C6F932] cursor-pointer">ASP.NET MVC Enterprise</button>
+                <button onclick="playUiClick(); loadFitPreset('frontend')" class="px-2.5 py-1 rounded bg-[#181822] border border-[#2A2E39] hover:border-[#C6F932] font-mono text-[10px] text-gray-200 hover:text-[#C6F932] cursor-pointer">Frontend Interactive</button>
+              </div>
+            </div>
+
+            <textarea
+              id="fit-jd-input"
+              rows="7"
+              oninput="analyzeJobFit()"
+              placeholder="Paste a job description, freelance scope, or technical requirements here (e.g., C#, ASP.NET MVC, REST APIs, JavaScript dashboard, SaaS MVP)..."
+              class="w-full rounded-lg bg-[#0B0B0F] border border-[#22222E] p-4 font-mono text-xs sm:text-[13px] text-gray-200 placeholder-[#5B6170] focus:outline-none focus:border-[#C6F932] leading-relaxed"
+            ></textarea>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono text-[11px] text-[#7B8191]">Client-side AST keyword &amp; architecture scorer</span>
+            <button onclick="playUiClick(); analyzeJobFit(true)" class="px-5 py-2.5 rounded-lg bg-[#C6F932] text-[#0B0B0F] font-semibold text-xs sm:text-sm hover:bg-[#d5ff3d] transition-colors cursor-pointer">
+              Run Fit Analysis ✦
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Output Column -->
+        <div class="lg:col-span-6 dev-card rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-4 pb-5 border-b border-[#22222E]">
+              <div class="flex items-center gap-4">
+                <!-- Match Score Ring -->
+                <div class="relative w-20 h-20 flex items-center justify-center shrink-0">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" stroke="#22222E" stroke-width="9" fill="none" />
+                    <circle id="fit-score-ring" cx="50" cy="50" r="40" stroke="#C6F932" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="251.2" stroke-dashoffset="15" style="transition: stroke-dashoffset 0.5s ease;" />
+                  </svg>
+                  <span id="fit-score-text" class="absolute text-lg font-extrabold text-white">94%</span>
+                </div>
+                <div>
+                  <span id="fit-verdict-badge" class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[#C6F932]/15 text-[#C6F932] font-bold">STRONG ARCHITECTURAL MATCH</span>
+                  <h3 id="fit-role-title" class="text-xl font-bold text-white mt-1.5">Full-Stack SaaS &amp; Systems Engineer</h3>
+                  <p class="text-xs text-[#8B90A0] mt-0.5">Matched against Faizan Hafeez's production toolkit</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Matched Skills Breakdown -->
+            <div class="mt-4">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-[#8B90A0] mb-2">DETECTED &amp; MATCHED CAPABILITIES</p>
+              <div id="fit-matched-skills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Architecture Approach Proposal -->
+            <div class="mt-4 p-3.5 rounded-lg bg-[#0B0B0F] border border-[#22222E]">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-[#C6F932] mb-1">PROPOSED ARCHITECTURE APPROACH</p>
+              <p id="fit-architecture-note" class="text-xs sm:text-[13px] text-[#A2A8B8] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-[#22222E] flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono text-[11px] text-[#8B90A0]">Ready for email or Upwork/LinkedIn</span>
+            <button onclick="playUiClick(); copyCustomCoverNote()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#181822] border border-[#C6F932]/60 text-[#C6F932] hover:bg-[#C6F932] hover:text-[#0B0B0F] font-mono text-xs font-semibold transition-colors cursor-pointer">
+              <span>Generate &amp; Copy Custom Proposal</span>
+              <span>📋</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ★ NEW FEATURE 2: LIVE SYSTEM ARCHITECTURE & LATENCY SIMULATOR
+         ========================================================= -->
+    <section id="architecture-sim" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-[#1A1D26]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">— EXCLUSIVE / UNDER THE HOOD</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            Live System <span class="text-[#C6F932]">Latency Simulator.</span>
+          </h2>
+        </div>
+        <div class="md:text-right">
+          <p class="text-sm text-[#9CA3AF]">Stress-test an ASP.NET MVC + Redis + SQL pipeline.</p>
+          <p class="font-serif italic text-base text-[#7B8191] mt-0.5">Trigger traffic spikes or inject faults in real time.</p>
+        </div>
+      </div>
+
+      <div class="dev-card rounded-xl p-6 sm:p-8">
+        <!-- Control Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#22222E]">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="playUiClick(); triggerTrafficSpike()" class="px-4 py-2 rounded-lg bg-[#C6F932] text-[#0B0B0F] font-mono text-xs font-bold hover:bg-[#d6ff40] transition-colors cursor-pointer">
+              ⚡ Trigger Traffic Spike (5x)
+            </button>
+            <button id="sim-cache-btn" onclick="playUiClick(); toggleSimCache()" class="px-4 py-2 rounded-lg bg-[#181822] border border-[#C6F932] text-[#C6F932] font-mono text-xs font-semibold transition-colors cursor-pointer">
+              ● Redis Cache: ON
+            </button>
+            <button id="sim-db-btn" onclick="playUiClick(); toggleSimBottleneck()" class="px-4 py-2 rounded-lg bg-[#181822] border border-[#2B303E] text-gray-300 hover:border-[#FF6B5B] font-mono text-xs font-semibold transition-colors cursor-pointer">
+              ○ Inject DB Bottleneck
+            </button>
+          </div>
+
+          <!-- Live Telemetry Readouts -->
+          <div class="flex items-center gap-5 font-mono text-xs">
+            <div>
+              <span class="text-[#8B90A0] block text-[10px]">P99 LATENCY</span>
+              <span id="sim-p99" class="text-base font-bold text-[#C6F932]">28 ms</span>
+            </div>
+            <div>
+              <span class="text-[#8B90A0] block text-[10px]">THROUGHPUT</span>
+              <span id="sim-rps" class="text-base font-bold text-white">1,240 req/s</span>
+            </div>
+            <div>
+              <span class="text-[#8B90A0] block text-[10px]">ERROR RATE</span>
+              <span id="sim-err" class="text-base font-bold text-emerald-400">0.01%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node Pipeline Diagram -->
+        <div class="my-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center relative">
+          <!-- Node 1 -->
+          <div class="p-4 rounded-lg bg-[#0B0B0F] border border-[#262A36] text-center relative">
+            <span class="font-mono text-[10px] text-[#C6F932]">01 · EDGE</span>
+            <p class="font-bold text-sm text-white mt-1">Client Browser</p>
+            <p class="font-mono text-[10px] text-[#8B90A0] mt-1">HTTPS / HTTP3</p>
+            <div id="pipe-0" class="hidden lg:block absolute top-1/2 -right-4 w-4 h-[2px] bg-[#2B303E] overflow-visible"></div>
+          </div>
+
+          <!-- Node 2 -->
+          <div class="p-4 rounded-lg bg-[#0B0B0F] border border-[#262A36] text-center relative">
+            <span class="font-mono text-[10px] text-[#C6F932]">02 · CDN</span>
+            <p class="font-bold text-sm text-white mt-1">Edge Cache</p>
+            <p class="font-mono text-[10px] text-[#8B90A0] mt-1">TLS Termination</p>
+            <div id="pipe-1" class="hidden lg:block absolute top-1/2 -right-4 w-4 h-[2px] bg-[#2B303E] overflow-visible"></div>
+          </div>
+
+          <!-- Node 3 -->
+          <div class="p-4 rounded-lg bg-[#0B0B0F] border border-[#262A36] text-center relative">
+            <span class="font-mono text-[10px] text-[#C6F932]">03 · GATEWAY</span>
+            <p class="font-bold text-sm text-white mt-1">API Gateway</p>
+            <p class="font-mono text-[10px] text-[#8B90A0] mt-1">Rate Limit + JWT</p>
+            <div id="pipe-2" class="hidden lg:block absolute top-1/2 -right-4 w-4 h-[2px] bg-[#2B303E] overflow-visible"></div>
+          </div>
+
+          <!-- Node 4 -->
+          <div class="p-4 rounded-lg bg-[#0B0B0F] border border-[#C6F932]/50 text-center relative">
+            <span class="font-mono text-[10px] text-[#C6F932]">04 · CORE</span>
+            <p class="font-bold text-sm text-white mt-1">ASP.NET MVC</p>
+            <p class="font-mono text-[10px] text-[#8B90A0] mt-1">C# Worker Pool</p>
+            <div id="pipe-3" class="hidden lg:block absolute top-1/2 -right-4 w-4 h-[2px] bg-[#2B303E] overflow-visible"></div>
+          </div>
+
+          <!-- Node 5 -->
+          <div id="node-redis" class="p-4 rounded-lg bg-[#0B0B0F] border border-[#C6F932] text-center relative transition-colors">
+            <span class="font-mono text-[10px] text-[#C6F932]">05 · MEMORY</span>
+            <p class="font-bold text-sm text-white mt-1">Redis Cache</p>
+            <p id="node-redis-status" class="font-mono text-[10px] text-[#C6F932] mt-1">HIT RATIO 94%</p>
+            <div id="pipe-4" class="hidden lg:block absolute top-1/2 -right-4 w-4 h-[2px] bg-[#2B303E] overflow-visible"></div>
+          </div>
+
+          <!-- Node 6 -->
+          <div id="node-sql" class="p-4 rounded-lg bg-[#0B0B0F] border border-[#262A36] text-center relative transition-colors">
+            <span class="font-mono text-[10px] text-[#C6F932]">06 · STORAGE</span>
+            <p class="font-bold text-sm text-white mt-1">SQL Database</p>
+            <p id="node-sql-status" class="font-mono text-[10px] text-emerald-400 mt-1">HEALTHY (4ms)</p>
+          </div>
+        </div>
+
+        <!-- Live Latency Sparkline Canvas -->
+        <div class="pt-4 border-t border-[#22222E] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="font-mono text-[11px] text-[#8B90A0]">
+            LIVE P99 LATENCY STREAM: <span id="sim-status-text" class="text-[#C6F932]">Nominal — Sub-30ms edge responses</span>
+          </div>
+          <canvas id="sim-sparkline" width="280" height="42" class="rounded bg-[#0B0B0F] border border-[#22222E]"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 / INTERACTIVE TERMINAL SECTION (#terminal — "Talk to my terminal.")
+         ========================================================= -->
+    <section id="terminal" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-[#1A1D26]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">04 / INTERACTIVE SHELL</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            Talk to my <span class="text-[#C6F932]">terminal.</span>
+          </h2>
+        </div>
+        <div class="md:text-right">
+          <p class="text-sm text-[#9CA3AF]">A portfolio you can type to.</p>
+          <p class="font-serif italic text-base text-[#7B8191] mt-0.5">Nothing here is sent anywhere.</p>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <div onclick="document.getElementById('terminal-input').focus()" class="rounded-xl bg-[#0D0F14] border border-[#22222E] shadow-2xl overflow-hidden cursor-text">
+          <div class="bg-[#161922] px-5 py-3.5 border-b border-[#22222E] flex items-center justify-between">
+            <div class="flex items-center gap-6 sm:gap-12">
+              <span class="w-3 h-3 rounded-full bg-[#FF5F56] inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-[#C6F932] inline-block"></span>
+            </div>
+            <span class="font-mono text-[11px] text-[#8B90A0]">visitor@portfolio: ~</span>
+          </div>
+
+          <div id="terminal-body" class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] min-h-[290px] max-h-[380px] overflow-y-auto space-y-2.5 leading-relaxed">
+            <p class="text-[#9CA3AF]">Welcome to Faizan's interactive shell. Type <span class="text-[#C6F932]">"help"</span> and press Enter.</p>
+            <div id="terminal-history" class="space-y-3"></div>
+            <div class="flex items-center gap-2 pt-1">
+              <span class="text-[#FF6B5B] shrink-0">visitor@portfolio</span>
+              <span class="text-gray-400">:</span>
+              <span class="text-[#C6F932]">~$</span>
+              <input
+                id="terminal-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="type a command.."
+                class="w-full bg-transparent text-white placeholder-[#5B6170] focus:outline-none font-mono text-xs sm:text-[13px]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Command Chips -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+          <span class="text-[#7B8191] mr-1">Try</span>
+          <button onclick="runTerminalCommand('help')" class="px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] transition-colors cursor-pointer">help</button>
+          <button onclick="runTerminalCommand('about')" class="px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] transition-colors cursor-pointer">about</button>
+          <button onclick="runTerminalCommand('skills')" class="px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] transition-colors cursor-pointer">skills</button>
+          <button onclick="runTerminalCommand('fit')" class="px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] transition-colors cursor-pointer">fit</button>
+          <button onclick="runTerminalCommand('theme')" class="px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] transition-colors cursor-pointer">theme</button>
+          <button onclick="runTerminalCommand('sound')" class="px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] transition-colors cursor-pointer">sound</button>
+          <button onclick="runTerminalCommand('hire')" class="px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] transition-colors cursor-pointer">hire</button>
+          <button onclick="runTerminalCommand('clear')" class="px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#8B90A0] hover:text-white transition-colors cursor-pointer">clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 / INTERACTIVE PHYSICS SKILL MAP (#expertise — "Grab my stack.")
+         ========================================================= -->
+    <section id="expertise" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-[#1A1D26]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">05 / EXPERTISE</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            Grab my <span class="text-[#C6F932]">stack.</span>
+          </h2>
+        </div>
+        <div class="md:text-right">
+          <p class="text-sm text-[#9CA3AF]">A living spring-physics skill map.</p>
+          <p class="font-serif italic text-base text-[#7B8191] mt-0.5">Drag or collide nodes (with harmonic audio chimes).</p>
+        </div>
+      </div>
+
+      <div id="skill-map-wrapper" class="w-full h-[380px] sm:h-[440px] rounded-sm bg-[#13131A] border border-[#22222E] relative overflow-hidden select-none">
+        <canvas id="skill-map-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+        <div class="absolute bottom-3 right-4 font-mono text-[10px] text-[#6B7280] pointer-events-none">
+          DRAG OR COLLIDE NODES • SPRING PHYSICS + HARMONICS
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06 / LIVE SANDBOXED CODE PLAYGROUND ("Code something, right here.")
+         ========================================================= -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-[#1A1D26]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">06 / HANDS-ON SANDBOX</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            Code something, <span class="text-[#C6F932]">right here.</span>
+          </h2>
+        </div>
+        <div class="md:text-right">
+          <p class="text-sm text-[#9CA3AF]">A live code playground in a portfolio.</p>
+          <p class="font-serif italic text-base text-[#7B8191] mt-0.5">Sandboxed — nothing leaves your browser.</p>
+        </div>
+      </div>
+
+      <div class="rounded-sm bg-[#13131A] border border-[#22222E] overflow-hidden shadow-2xl">
+        <div class="px-5 py-3.5 border-b border-[#1E212B] flex flex-wrap items-center gap-3">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#7B8191]">TRY A STARTER</span>
+          <button onclick="playUiClick(); loadPlaygroundStarter('glass')" class="px-3 py-1.5 rounded bg-[#181822] border border-[#272B38] text-xs text-gray-200 hover:border-[#C6F932] hover:text-[#C6F932] transition-colors cursor-pointer">
+            ✨ Glass card
+          </button>
+          <button onclick="playUiClick(); loadPlaygroundStarter('spinner')" class="px-3 py-1.5 rounded bg-[#181822] border border-[#272B38] text-xs text-gray-200 hover:border-[#C6F932] hover:text-[#C6F932] transition-colors cursor-pointer">
+            ✨ Spinner
+          </button>
+          <button onclick="playUiClick(); loadPlaygroundStarter('chart')" class="px-3 py-1.5 rounded bg-[#181822] border border-[#272B38] text-xs text-gray-200 hover:border-[#C6F932] hover:text-[#C6F932] transition-colors cursor-pointer">
+            ✨ Chart
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+          <div class="flex flex-col border-b lg:border-b-0 lg:border-r border-[#1E212B]">
+            <div class="px-4 py-2.5 bg-[#16161F] border-b border-[#1E212B] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-4 font-mono text-xs">
+                <button id="tab-html" onclick="playUiClick(); switchPlaygroundTab('html')" class="pb-1.5 border-b-2 border-[#C6F932] text-[#C6F932] font-medium cursor-pointer">
+                  &lt;/&gt; index.html
+                </button>
+                <button id="tab-css" onclick="playUiClick(); switchPlaygroundTab('css')" class="pb-1.5 border-b-2 border-transparent text-[#7B8191] hover:text-white cursor-pointer">
+                  &lt;/&gt; styles.css
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="playUiClick(); runPlaygroundCode()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#C6F932] text-[#0B0B0F] font-mono text-xs font-bold hover:bg-[#d6ff40] transition-colors cursor-pointer">
+                  <span>▷ Run</span>
+                </button>
+                <button onclick="playUiClick(); resetPlaygroundCode()" title="Reset starter" class="p-1.5 rounded bg-[#1B1F2A] border border-[#292E3D] text-gray-300 hover:text-[#C6F932] hover:border-[#C6F932] transition-colors cursor-pointer">
+                  ↻
+                </button>
+              </div>
+            </div>
+
+            <textarea
+              id="playground-editor"
+              spellcheck="false"
+              oninput="handlePlaygroundInput()"
+              class="w-full h-[300px] sm:h-[330px] bg-[#0B0B0F] p-5 font-mono text-xs sm:text-[13px] text-gray-200 leading-relaxed focus:outline-none resize-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col bg-[#0D110E]">
+            <div class="px-4 py-3 bg-[#16161F] border-b border-[#1E212B] flex items-center gap-2 font-mono text-xs text-[#7B8191]">
+              <span>👁</span>
+              <span>live preview</span>
+            </div>
+            <iframe
+              id="playground-iframe"
+              title="Sandboxed Live Preview"
+              sandbox="allow-scripts"
+              class="w-full h-[300px] sm:h-[330px] border-0 bg-transparent"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         07 / INTERACTIVE STACK RECOMMENDER ("Build your stack.")
+         ========================================================= -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-[#1A1D26]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">07 / ARCHITECTURE WIZARD</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            Build your <span class="text-[#C6F932]">stack.</span>
+          </h2>
+        </div>
+        <div class="md:text-right">
+          <p class="text-sm text-[#9CA3AF]">Answer three questions, get a copyable blueprint.</p>
+          <p class="font-serif italic text-base text-[#7B8191] mt-0.5">A live tool — nothing is sent anywhere.</p>
+        </div>
+      </div>
+
+      <div class="rounded-sm bg-[#13131A] border border-[#22222E] overflow-hidden">
+        <div class="grid grid-cols-3 border-b border-[#1E212B] bg-[#16161F] font-mono text-[11px] uppercase tracking-wider">
+          <div id="wizard-tab-1" class="px-4 sm:px-6 py-3.5 border-r border-[#1E212B] flex items-center gap-2.5 text-[#C6F932]">
+            <span id="wizard-badge-1" class="w-4 h-4 rounded-full bg-[#C6F932] text-[#0B0B0F] font-bold flex items-center justify-center text-[10px]">1</span>
+            <span>TYPE</span>
+          </div>
+          <div id="wizard-tab-2" class="px-4 sm:px-6 py-3.5 border-r border-[#1E212B] flex items-center gap-2.5 text-[#6B7280]">
+            <span id="wizard-badge-2" class="w-4 h-4 rounded-full bg-[#22222E] text-[#8B90A0] font-bold flex items-center justify-center text-[10px]">2</span>
+            <span>SCALE</span>
+          </div>
+          <div id="wizard-tab-3" class="px-4 sm:px-6 py-3.5 flex items-center gap-2.5 text-[#6B7280]">
+            <span id="wizard-badge-3" class="w-4 h-4 rounded-full bg-[#22222E] text-[#8B90A0] font-bold flex items-center justify-center text-[10px]">3</span>
+            <span>PRIORITY</span>
+          </div>
+        </div>
+
+        <div id="wizard-content" class="p-6 sm:p-10"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         08 / JOURNEY TIMELINE SECTION (#about — Interactive Git Commits)
+         ========================================================= -->
+    <section id="about" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-[#1A1D26]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-3">08 / THE PATH HERE</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            The <span class="text-[#C6F932]">journey,</span> one commit at a time.
+          </h2>
+        </div>
+        <div class="md:text-right">
+          <p class="text-sm text-[#9CA3AF]">Click any year to inspect its <code class="text-[#C6F932]">git show</code> diff.</p>
+          <p class="font-serif italic text-base text-[#7B8191] mt-0.5">Each year added a new layer.</p>
+        </div>
+      </div>
+
+      <!-- Vertical Interactive Git Timeline -->
+      <div class="relative pl-8 sm:pl-12 border-l border-[#22222E] space-y-10 max-w-4xl">
+
+        <!-- 2019 -->
+        <div class="relative flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-14 group">
+          <span class="absolute -left-[39px] sm:-left-[55px] top-1 w-3.5 h-3.5 rounded-full bg-[#0B0B0F] border-2 border-[#C6F932] group-hover:scale-125 group-hover:shadow-[0_0_12px_#C6F932] transition-all"></span>
+          <span class="font-mono text-xs font-bold text-[#C6F932] pt-0.5 w-14 shrink-0">2019</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-white">First lines of code</h3>
+              <button onclick="playUiClick(); toggleCommitDiff('diff-2019')" class="font-mono text-[10px] px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] cursor-pointer">git show a1f09c</button>
+            </div>
+            <p class="text-sm text-[#8B90A0] mt-1.5 leading-relaxed">
+              Started with HTML, CSS, and the curiosity to understand how the web renders a page.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+            </div>
+            <pre id="diff-2019" class="hidden mt-3 p-3.5 rounded bg-[#0D0F14] border border-[#22222E] font-mono text-[11px] text-gray-300 overflow-x-auto"><span class="text-[#C6F932]">+ feat(core):</span> semantic HTML5 document structure &amp; CSS grid layouts
+<span class="text-[#C6F932]">+ style(ui):</span> responsive mobile-first media queries</pre>
+          </div>
+        </div>
+
+        <!-- 2020 -->
+        <div class="relative flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-14 group">
+          <span class="absolute -left-[39px] sm:-left-[55px] top-1 w-3.5 h-3.5 rounded-full bg-[#0B0B0F] border-2 border-[#C6F932] group-hover:scale-125 group-hover:shadow-[0_0_12px_#C6F932] transition-all"></span>
+          <span class="font-mono text-xs font-bold text-[#C6F932] pt-0.5 w-14 shrink-0">2020</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-white">Logic meets the browser</h3>
+              <button onclick="playUiClick(); toggleCommitDiff('diff-2020')" class="font-mono text-[10px] px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] cursor-pointer">git show b4e82d</button>
+            </div>
+            <p class="text-sm text-[#8B90A0] mt-1.5 leading-relaxed">
+              Added JavaScript to the mix — interactivity, DOM manipulation, and the first small interactive tools.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Bootstrap</span>
+            </div>
+            <pre id="diff-2020" class="hidden mt-3 p-3.5 rounded bg-[#0D0F14] border border-[#22222E] font-mono text-[11px] text-gray-300 overflow-x-auto"><span class="text-[#C6F932]">+ feat(dom):</span> event-driven state management &amp; async Fetch API
+<span class="text-[#C6F932]">+ feat(ui):</span> Bootstrap component customization &amp; interactive modals</pre>
+          </div>
+        </div>
+
+        <!-- 2021 -->
+        <div class="relative flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-14 group">
+          <span class="absolute -left-[39px] sm:-left-[55px] top-1 w-3.5 h-3.5 rounded-full bg-[#0B0B0F] border-2 border-[#C6F932] group-hover:scale-125 group-hover:shadow-[0_0_12px_#C6F932] transition-all"></span>
+          <span class="font-mono text-xs font-bold text-[#C6F932] pt-0.5 w-14 shrink-0">2021</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-white">Server-side thinking</h3>
+              <button onclick="playUiClick(); toggleCommitDiff('diff-2021')" class="font-mono text-[10px] px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] cursor-pointer">git show c91a4f</button>
+            </div>
+            <p class="text-sm text-[#8B90A0] mt-1.5 leading-relaxed">
+              Moved beyond the front end with PHP and the fundamentals of backend logic, authentication, and relational databases.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="tech-pill">PHP</span>
+              <span class="tech-pill">MySQL</span>
+            </div>
+            <pre id="diff-2021" class="hidden mt-3 p-3.5 rounded bg-[#0D0F14] border border-[#22222E] font-mono text-[11px] text-gray-300 overflow-x-auto"><span class="text-[#C6F932]">+ feat(server):</span> PDO prepared statements, session auth &amp; REST endpoints
+<span class="text-[#C6F932]">+ feat(commerce):</span> dynamic product catalog &amp; cart persistence</pre>
+          </div>
+        </div>
+
+        <!-- 2022 -->
+        <div class="relative flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-14 group">
+          <span class="absolute -left-[39px] sm:-left-[55px] top-1 w-3.5 h-3.5 rounded-full bg-[#0B0B0F] border-2 border-[#C6F932] group-hover:scale-125 group-hover:shadow-[0_0_12px_#C6F932] transition-all"></span>
+          <span class="font-mono text-xs font-bold text-[#C6F932] pt-0.5 w-14 shrink-0">2022</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-white">Structured applications</h3>
+              <button onclick="playUiClick(); toggleCommitDiff('diff-2022')" class="font-mono text-[10px] px-2.5 py-1 rounded bg-[#13131A] border border-[#242834] text-[#C6F932] hover:border-[#C6F932] cursor-pointer">git show d72c1e</button>
+            </div>
+            <p class="text-sm text-[#8B90A0] mt-1.5 leading-relaxed">
+              Adopted C# and ASP.NET MVC for strongly-typed architecture, enterprise APIs, and scalable workflows.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="tech-pill">C#</span>
+              <span class="tech-pill">ASP.NET MVC</span>
+            </div>
+            <pre id="diff-2022" class="hidden mt-3 p-3.5 rounded bg-[#0D0F14] border border-[#22222E] font-mono text-[11px] text-gray-300 overflow-x-auto"><span class="text-[#C6F932]">+ feat(enterprise):</span> MVC controllers, Entity Framework &amp; LINQ pipelines
+<span class="text-[#C6F932]">+ perf(ops):</span> role-based access control &amp; repository pattern</pre>
+          </div>
+        </div>
+
+        <!-- 2026 -->
+        <div class="relative flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-14 group">
+          <span class="absolute -left-[39px] sm:-left-[55px] top-1 w-3.5 h-3.5 rounded-full bg-[#C6F932] border-2 border-[#C6F932] shadow-[0_0_14px_#C6F932] transition-all"></span>
+          <span class="font-mono text-xs font-bold text-[#C6F932] pt-0.5 w-14 shrink-0">2026</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-white">Full-stack systems &amp; AI products</h3>
+              <button onclick="playUiClick(); toggleCommitDiff('diff-2026')" class="font-mono text-[10px] px-2.5 py-1 rounded bg-[#C6F932] text-[#0B0B0F] font-bold cursor-pointer">HEAD -> main</button>
+            </div>
+            <p class="text-sm text-[#8B90A0] mt-1.5 leading-relaxed">
+              Combining ASP.NET backends, interactive JavaScript frontends, and intelligent AI integrations into polished end-to-end software.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="tech-pill">ASP.NET</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">AI Integration</span>
+            </div>
+            <pre id="diff-2026" class="mt-3 p-3.5 rounded bg-[#0D0F14] border border-[#C6F932]/40 font-mono text-[11px] text-gray-300 overflow-x-auto"><span class="text-[#C6F932]">+ feat(ai-systems):</span> LLM orchestration, real-time telemetry &amp; SaaS MVPs
+<span class="text-[#C6F932]">+ status:</span> shipping production software from Lahore, PK</pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-[#1E212B]">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C6F932] mb-2">READY TO COLLABORATE?</p>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+            Let’s build something <span class="text-[#C6F932]">remarkably fast.</span>
+          </h2>
+        </div>
+        <button onclick="playUiClick(); openContactModal()" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-lg bg-[#C6F932] text-[#0B0B0F] font-semibold text-sm hover:bg-[#d4ff33] transition-all cursor-pointer">
+          <span>Start a conversation</span>
+          <span>↗</span>
+        </button>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#7B8191]">
+        <div class="flex items-center gap-2">
+          <span class="text-[#C6F932] font-bold">&lt;/&gt;</span>
+          <span class="text-white font-semibold">DEV</span>
+          <span>/ PORTFOLIO — Faizan Hafeez</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <button onclick="playUiClick(); copyEmailAddress()" class="hover:text-[#C6F932] transition-colors cursor-pointer">faizanbajwa922@gmail.com</button>
+          <span>© 2026 Faizan Hafeez</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       FIXED BOTTOM-RIGHT ⌘ K COMMAND PALETTE BUTTON
+       ========================================================= -->
+  <button
+    onclick="playUiClick(); openCommandPalette()"
+    aria-label="Open Command Palette"
+    class="fixed bottom-5 right-5 z-40 px-3 py-2 rounded bg-[#13131A]/95 border border-[#282C38] text-[#8B90A0] hover:text-[#C6F932] hover:border-[#C6F932] font-mono text-xs flex items-center gap-1.5 shadow-xl backdrop-blur-md transition-colors cursor-pointer"
+  >
+    <span>⌘</span>
+    <span>K</span>
+  </button>
+
+  <!-- =========================================================
+       COMMAND PALETTE MODAL (⌘ K)
+       ========================================================= -->
+  <div id="command-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-20 sm:pt-28 px-4" onclick="if(event.target===this) closeCommandPalette()">
+    <div class="w-full max-w-lg rounded-xl bg-[#13131A] border border-[#282C3A] shadow-2xl overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-[#22222E] flex items-center gap-3">
+        <span class="text-[#C6F932] font-mono text-sm">&gt;_</span>
+        <input
+          id="command-search"
+          type="text"
+          placeholder="Type a command or jump to section..."
+          oninput="filterCommandItems()"
+          class="w-full bg-transparent text-sm text-white placeholder-[#6B7280] focus:outline-none"
+        />
+        <button onclick="closeCommandPalette()" class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#1C1F29] text-gray-400 hover:text-white cursor-pointer">ESC</button>
+      </div>
+      <div id="command-list" class="p-2 max-h-72 overflow-y-auto divide-y divide-[#1B1E27]"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONTACT / LET'S TALK MODAL
+       ========================================================= -->
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center px-4" onclick="if(event.target===this) closeContactModal()">
+    <div class="w-full max-w-md rounded-xl bg-[#13131A] border border-[#282C3A] p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-[#22222E]">
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">GET IN TOUCH</p>
+          <h3 class="text-xl font-bold text-white mt-0.5">Message Faizan Hafeez</h3>
+        </div>
+        <button onclick="closeContactModal()" class="w-8 h-8 rounded-lg bg-[#1A1D26] text-gray-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="handleContactSubmit(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block font-mono text-[11px] uppercase text-[#8B90A0] mb-1.5">Your Name</label>
+          <input type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0F] border border-[#252936] text-sm text-white focus:outline-none focus:border-[#C6F932]" />
+        </div>
+        <div>
+          <label class="block font-mono text-[11px] uppercase text-[#8B90A0] mb-1.5">Email Address</label>
+          <input type="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0F] border border-[#252936] text-sm text-white focus:outline-none focus:border-[#C6F932]" />
+        </div>
+        <div>
+          <label class="block font-mono text-[11px] uppercase text-[#8B90A0] mb-1.5">Project Brief</label>
+          <textarea rows="3" required placeholder="Tell me about your web system, product, or AI workflow..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0F] border border-[#252936] text-sm text-white focus:outline-none focus:border-[#C6F932]"></textarea>
+        </div>
+        <div class="pt-1 flex items-center justify-between gap-3">
+          <button type="button" onclick="copyEmailAddress()" class="font-mono text-xs text-[#8B90A0] hover:text-[#C6F932] cursor-pointer">Copy email instead</button>
+          <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#C6F932] text-[#0B0B0F] font-semibold text-sm hover:bg-[#d5ff3d] transition-colors cursor-pointer">
+            Send Message ↗
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PROJECT / PRODUCT CONCEPT DETAIL MODAL (Includes Live Gridsmith & Limekit)
+       ========================================================= -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center px-4" onclick="if(event.target===this) closeDetailModal()">
+    <div class="w-full max-w-2xl rounded-xl bg-[#13131A] border border-[#282C3A] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#22222E]">
+        <div>
+          <span id="detail-badge" class="font-mono text-[10px] uppercase tracking-widest text-[#C6F932]">CONCEPT</span>
+          <h3 id="detail-title" class="text-2xl font-bold text-white mt-1">Title</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-lg bg-[#1A1D26] text-gray-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="detail-body" class="mt-5 space-y-4 text-sm text-[#A5ABB9] leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-[#22222E] flex items-center justify-between">
+        <div id="detail-tags" class="flex flex-wrap gap-2"></div>
+        <button onclick="closeDetailModal()" class="px-4 py-2 rounded-lg bg-[#C6F932] text-[#0B0B0F] font-semibold text-xs hover:bg-[#d5ff3d] cursor-pointer">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION BANNER
+       ========================================================= -->
+  <div id="toast-banner" class="fixed bottom-5 left-5 z-50 hidden px-4 py-3 rounded-lg bg-[#13131A] border border-[#C6F932] text-xs font-mono text-white shadow-2xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-[#C6F932]"></span>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: COMPLETE ENGINE
+       ========================================================= -->
+  <script>
+    /* -----------------------------------------------------------
+       0. TOAST, CLIPBOARD & LIVE LAHORE PKT CLOCK
+       ----------------------------------------------------------- */
+    let toastTimeout;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(successMsg);
+    }
+
+    function copyEmailAddress() {
+      copyTextToClipboard('faizanbajwa922@gmail.com', 'Copied faizanbajwa922@gmail.com to clipboard');
+    }
+
+    function updateLahoreClock() {
+      try {
+        const now = new Date();
+        const pktTime = now.toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Karachi',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        });
+        const el1 = document.getElementById('lahore-clock');
+        const el2 = document.getElementById('mobile-lahore-clock');
+        if (el1) el1.textContent = `${pktTime} PKT`;
+        if (el2) el2.textContent = `${pktTime} PKT`;
+      } catch (e) {}
+    }
+
+    /* -----------------------------------------------------------
+       1. PROCEDURAL WEB AUDIO API SOUNDSCAPE
+       ----------------------------------------------------------- */
+    let audioEnabled = false;
+    let audioCtx = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleAudioSynth() {
+      audioEnabled = !audioEnabled;
+      const icon = document.getElementById('audio-icon');
+      const btn = document.getElementById('audio-toggle-btn');
+      if (audioEnabled) {
+        ensureAudioCtx();
+        icon.textContent = '🔊';
+        btn.classList.add('border-[#C6F932]', 'text-[#C6F932]');
+        playChime(523.25, 0.08);
+        showToast('Procedural UI Synth enabled');
+      } else {
+        icon.textContent = '🔇';
+        btn.classList.remove('border-[#C6F932]', 'text-[#C6F932]');
+        showToast('UI Audio muted');
+      }
+    }
+
+    function playUiClick() {
+      if (!audioEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.045);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+    }
+
+    function playKeystrokeSound() {
+      if (!audioEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(240 + Math.random() * 90, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.028);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.03);
+    }
+
+    function playChime(freq = 440, dur = 0.14) {
+      if (!audioEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    /* -----------------------------------------------------------
+       2. DEV ERA SWITCHER (2026 Default / 1999 CRT / Blueprint CAD)
+       ----------------------------------------------------------- */
+    const devEras = [
+      { id: '2026', label: '2026', toast: 'Theme: 2026 Obsidian & Electric Lime' },
+      { id: 'crt', label: '1999 CRT', toast: 'Theme: 1999 CRT Phosphor Terminal' },
+      { id: 'blueprint', label: 'CAD BLUE', toast: 'Theme: Blueprint Engineering CAD' },
+    ];
+    let currentEraIdx = 0;
+
+    function cycleDevEra() {
+      playUiClick();
+      currentEraIdx = (currentEraIdx + 1) % devEras.length;
+      const era = devEras[currentEraIdx];
+      document.body.setAttribute('data-era', era.id);
+      const lbl = document.getElementById('era-label');
+      const mlbl = document.getElementById('mobile-era-label');
+      if (lbl) lbl.textContent = era.label;
+      if (mlbl) mlbl.textContent = era.label;
+      showToast(era.toast);
+    }
+
+    /* -----------------------------------------------------------
+       3. X-RAY / DOM & CSS INSPECTOR MODE
+       ----------------------------------------------------------- */
+    let xrayActive = false;
+    let xrayLastHover = null;
+    let fpsFrames = 0;
+    let fpsLastTime = performance.now();
+
+    function toggleXrayMode() {
+      playUiClick();
+      xrayActive = !xrayActive;
+      const hud = document.getElementById('xray-hud');
+      const btn = document.getElementById('xray-toggle-btn');
+
+      if (xrayActive) {
+        document.body.classList.add('xray-active');
+        hud.classList.remove('hidden');
+        btn.classList.add('border-[#C6F932]', 'text-[#C6F932]');
+        document.getElementById('xray-nodes').textContent = document.getElementsByTagName('*').length;
+        document.getElementById('xray-vp').textContent = `${window.innerWidth}×${window.innerHeight}`;
+        showToast('X-Ray DOM & CSS Inspector enabled');
+      } else {
+        document.body.classList.remove('xray-active');
+        hud.classList.add('hidden');
+        btn.classList.remove('border-[#C6F932]', 'text-[#C6F932]');
+        if (xrayLastHover) {
+          xrayLastHover.classList.remove('xray-hovered-el');
+          xrayLastHover = null;
+        }
+        showToast('X-Ray Inspector disabled');
+      }
+    }
+
+    function updateFpsLoop(now) {
+      fpsFrames++;
+      if (now - fpsLastTime >= 500) {
+        const fps = Math.round((fpsFrames * 1000) / (now - fpsLastTime));
+        const fpsEl = document.getElementById('xray-fps');
+        if (fpsEl && xrayActive) fpsEl.textContent = fps;
+        fpsFrames = 0;
+        fpsLastTime = now;
+      }
+      requestAnimationFrame(updateFpsLoop);
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      if (!xrayActive) return;
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      if (!el || el.closest('#xray-hud')) return;
+
+      if (xrayLastHover && xrayLastHover !== el) {
+        xrayLastHover.classList.remove('xray-hovered-el');
+      }
+      el.classList.add('xray-hovered-el');
+      xrayLastHover = el;
+
+      const rect = el.getBoundingClientRect();
+      const comp = window.getComputedStyle(el);
+      const idPart = el.id ? `#${el.id}` : '';
+      document.getElementById('xray-tag').textContent = `<${el.tagName.toLowerCase()}${idPart}>`;
+      document.getElementById('xray-dims').textContent = `Box: ${Math.round(rect.width)}×${Math.round(rect.height)}px`;
+      document.getElementById('xray-styles').textContent = `display: ${comp.display} · font: ${comp.fontSize}`;
+    });
+
+    /* -----------------------------------------------------------
+       4. SCROLL PROGRESS & CUSTOM CURSOR GLOW
+       ----------------------------------------------------------- */
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+    });
+
+    const cursorGlow = document.getElementById('cursor-glow');
+    const cursorRing = document.getElementById('cursor-ring');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (cursorGlow) {
+        cursorGlow.style.left = mouseX + 'px';
+        cursorGlow.style.top = mouseY + 'px';
+      }
+      if (cursorRing) {
+        cursorRing.style.left = mouseX + 'px';
+        cursorRing.style.top = mouseY + 'px';
+      }
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      document.getElementById('mobile-nav').classList.add('hidden');
+    }
+
+    /* -----------------------------------------------------------
+       5. CONSTELLATION BACKGROUND CANVAS
+       ----------------------------------------------------------- */
+    function initConstellationCanvas() {
+      const canvas = document.getElementById('constellation-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        if (xrayActive) {
+          document.getElementById('xray-vp').textContent = `${width}×${height}`;
+        }
+      });
+
+      const nodeCount = Math.min(68, Math.floor((width * height) / 22000));
+      const nodes = Array.from({ length: nodeCount }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        radius: Math.random() * 1.4 + 0.9,
+        color: i % 5 === 0 ? '#FF6B5B' : '#C6F932',
+      }));
+
+      function drawConstellation() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          const dxMouse = n.x - mouseX;
+          const dyMouse = n.y - mouseY;
+          const distMouse = Math.hypot(dxMouse, dyMouse);
+          if (distMouse < 130 && distMouse > 0) {
+            n.x += (dxMouse / distMouse) * 0.5;
+            n.y += (dyMouse / distMouse) * 0.5;
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 145) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(198, 249, 50, ${(1 - dist / 145) * 0.13})`;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fillStyle = n.color;
+          ctx.globalAlpha = 0.65;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(drawConstellation);
+      }
+      drawConstellation();
+    }
+
+    /* -----------------------------------------------------------
+       6. COMMERCE / SHELF & INSIGHT / ANALYTICS INTERACTIVITY
+       ----------------------------------------------------------- */
+    const shelfProducts = [
+      { id: 1, name: 'Product #1', priceNum: 12, price: '$12', category: 'New', color: '#B9F527' },
+      { id: 2, name: 'Product #2', priceNum: 19, price: '$19', category: 'Sale', color: '#F25C5C' },
+      { id: 3, name: 'Product #3', priceNum: 24, price: '$24', category: 'New', color: '#B9F527' },
+      { id: 4, name: 'Product #4', priceNum: 16, price: '$16', category: 'Sale', color: '#F25C5C' },
+    ];
+    let currentShelfCategory = 'All';
+    let shelfCartCount = 0;
+    let shelfCartTotal = 0;
+
+    function setShelfCategory(cat, btnEl) {
+      currentShelfCategory = cat;
+      document.querySelectorAll('.shelf-filter-btn').forEach((btn) => {
+        btn.className = 'shelf-filter-btn px-2 py-0.5 text-[10px] font-medium rounded border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer';
+      });
+      btnEl.className = 'shelf-filter-btn px-2 py-0.5 text-[10px] font-semibold rounded bg-slate-900 text-white cursor-pointer';
+      filterShelfProducts();
+    }
+
+    function addToShelfCart(name, priceNum) {
+      playUiClick();
+      shelfCartCount++;
+      shelfCartTotal += priceNum;
+      document.getElementById('shelf-cart-badge').textContent = `Cart (${shelfCartCount} · $${shelfCartTotal})`;
+      showToast(`Added ${name} ($${priceNum}) to Shelf cart`);
+    }
+
+    function clearShelfCart() {
+      playUiClick();
+      shelfCartCount = 0;
+      shelfCartTotal = 0;
+      document.getElementById('shelf-cart-badge').textContent = 'Cart (0 · $0)';
+      showToast('Shelf cart cleared');
+    }
+
+    function filterShelfProducts() {
+      const query = document.getElementById('shelf-search').value.toLowerCase();
+      const grid = document.getElementById('shelf-grid');
+      const filtered = shelfProducts.filter((item) => {
+        const matchesCat = currentShelfCategory === 'All' || item.category === currentShelfCategory;
+        const matchesText = item.name.toLowerCase().includes(query) || item.price.includes(query);
+        return matchesCat && matchesText;
+      });
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="border border-slate-200 rounded p-2 flex flex-col justify-between bg-white">
+            <div class="h-9 sm:h-11 rounded-[3px] mb-1.5" style="background-color: ${item.color}"></div>
+            <p class="text-[9px] text-slate-500">${item.name}</p>
+            <div class="flex items-center justify-between mt-0.5">
+              <span class="text-[11px] font-extrabold text-slate-900">${item.price}</span>
+              <button onclick="addToShelfCart('${item.name}', ${item.priceNum})" title="Add to cart" class="text-slate-700 hover:text-black text-xs cursor-pointer">🛒</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    const insightDatasets = {
+      '7D': { visitors: '24.8k', vDelta: '+12%', rev: '$3.2k', rDelta: '+8%', bars: [45, 68, 62, 85, 75, 95, 82, 100], sources: ['42%', '31%', '27%'] },
+      '30D': { visitors: '98.4k', vDelta: '+24%', rev: '$14.6k', rDelta: '+19%', bars: [60, 52, 78, 90, 84, 70, 96, 100], sources: ['38%', '41%', '21%'] },
+      '90D': { visitors: '312k', vDelta: '+41%', rev: '$46.9k', rDelta: '+33%', bars: [40, 55, 68, 74, 88, 92, 95, 100], sources: ['35%', '44%', '21%'] },
+    };
+
+    function setInsightRange(range, btnEl) {
+      const data = insightDatasets[range];
+      if (!data) return;
+      document.querySelectorAll('.insight-range-btn').forEach((b) => {
+        b.className = 'insight-range-btn px-1.5 py-0.5 text-[9px] font-mono font-semibold rounded bg-slate-100 text-slate-600 cursor-pointer';
+      });
+      btnEl.className = 'insight-range-btn px-1.5 py-0.5 text-[9px] font-mono font-bold rounded bg-slate-900 text-white cursor-pointer';
+
+      document.getElementById('insight-visitors').textContent = data.visitors;
+      document.getElementById('insight-visitors-delta').textContent = data.vDelta;
+      document.getElementById('insight-revenue').textContent = data.rev;
+      document.getElementById('insight-revenue-delta').textContent = data.rDelta;
+      document.getElementById('insight-direct').textContent = data.sources[0];
+      document.getElementById('insight-search').textContent = data.sources[1];
+      document.getElementById('insight-referral').textContent = data.sources[2];
+
+      const barEls = document.getElementById('insight-bars').children;
+      data.bars.forEach((pct, i) => {
+        if (barEls[i]) barEls[i].style.height = pct + '%';
+      });
+    }
+
+    /* -----------------------------------------------------------
+       7. INTERACTIVE MOBILE CONCEPTS (PulseFit, Coinly, Plateful, Wavelength, Trailmark)
+       ----------------------------------------------------------- */
+    let pulseSteps = 8400;
+    let pulseCal = 320;
+    let pulsePct = 72;
+    function logPulseFitStep() {
+      playUiClick();
+      pulseSteps += 500;
+      pulseCal += 22;
+      pulsePct = Math.min(100, pulsePct + 5);
+      const offset = 251.2 - (251.2 * pulsePct) / 100;
+      document.getElementById('pulsefit-ring').style.strokeDashoffset = offset.toFixed(1);
+      document.getElementById('pulsefit-pct').textContent = pulsePct + '%';
+      document.getElementById('pulsefit-steps').textContent = (pulseSteps / 1000).toFixed(1) + 'k';
+      document.getElementById('pulsefit-cal').textContent = pulseCal;
+    }
+
+    let coinlyBal = 12480;
+    function updateCoinly(delta) {
+      playUiClick();
+      coinlyBal += delta;
+      document.getElementById('coinly-balance').textContent = '$' + coinlyBal.toLocaleString();
+    }
+
+    let platefulCount = 0;
+    function claimPlatefulPromo(btn) {
+      playUiClick();
+      btn.innerHTML = '<span class="text-[11px] font-extrabold tracking-wide text-white uppercase">✓ CODE LIME50 APPLIED</span>';
+      showToast('Plateful 50% promo claimed!');
+    }
+    function orderPlatefulItem(item) {
+      playUiClick();
+      platefulCount++;
+      document.getElementById('plateful-bag').textContent = `Bag: ${platefulCount}`;
+      showToast(`Added ${item} to Plateful bag`);
+    }
+
+    const wavelengthTracks = [
+      { title: 'Midnight Drive', artist: 'Neon Coast · Ambient Synth', notes: [261.63, 329.63, 392.0] },
+      { title: 'Obsidian Grid', artist: 'Faizan FM · Lo-Fi Code', notes: [293.66, 349.23, 440.0] },
+      { title: 'Electric Lime', artist: 'Pulse Unit · 120 BPM', notes: [329.63, 392.0, 493.88] },
+    ];
+    let currentTrackIdx = 0;
+    let isWavelengthPlaying = true;
+
+    function playWavelengthChord(notes) {
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.05);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime + idx * 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + idx * 0.05);
+        osc.stop(audioCtx.currentTime + 0.6);
+      });
+    }
+
+    function toggleWavelengthPlay() {
+      isWavelengthPlaying = !isWavelengthPlaying;
+      const phone = document.getElementById('wavelength-phone');
+      const btn = document.getElementById('wavelength-play-btn');
+      if (isWavelengthPlaying) {
+        phone.classList.remove('eq-paused');
+        btn.textContent = '❚❚';
+        playWavelengthChord(wavelengthTracks[currentTrackIdx].notes);
+      } else {
+        phone.classList.add('eq-paused');
+        btn.textContent = '▶';
+      }
+    }
+
+    function switchWavelengthTrack(dir) {
+      currentTrackIdx = (currentTrackIdx + dir + wavelengthTracks.length) % wavelengthTracks.length;
+      const tr = wavelengthTracks[currentTrackIdx];
+      document.getElementById('wavelength-track').textContent = tr.title;
+      document.getElementById('wavelength-artist').textContent = tr.artist;
+      playWavelengthChord(tr.notes);
+    }
+
+    function selectTrailmarkCity(city, desc, gradClass) {
+      playUiClick();
+      const hero = document.getElementById('trailmark-hero');
+      hero.className = `h-24 rounded-2xl bg-gradient-to-r ${gradClass} p-3.5 flex flex-col justify-end shadow-lg transition-all`;
+      document.getElementById('trailmark-city').textContent = city;
+      document.getElementById('trailmark-days').textContent = desc;
+    }
+
+    /* -----------------------------------------------------------
+       8. ★ AI RECRUITER & CLIENT FIT ANALYZER
+       ----------------------------------------------------------- */
+    const fitPresets = {
+      saas: `We are looking for a Full-Stack SaaS MVP Engineer to build a multi-tenant web application from scratch. Key requirements: responsive HTML5/CSS3 & JavaScript frontend, clean REST APIs, database schema design, authentication, and fast iterative shipping.`,
+      aspnet: `Seeking a Senior C# / ASP.NET MVC Developer for an enterprise operations & financial analytics platform. Must have strong experience with MVC architecture, SQL reporting, role-based access control, and interactive JavaScript dashboards.`,
+      frontend: `Hiring a Frontend Interactive Specialist to craft a high-contrast dark-mode product interface with CSS Grid, Bootstrap/Tailwind responsive layouts, smooth micro-interactions, and live client-side data visualization.`,
+    };
+
+    const capabilityKeywords = [
+      { key: 'asp.net', label: 'ASP.NET MVC', weight: 18 },
+      { key: 'c#', label: 'C# Enterprise', weight: 16 },
+      { key: 'javascript', label: 'JavaScript (ES6+)', weight: 15 },
+      { key: 'html', label: 'Semantic HTML5', weight: 10 },
+      { key: 'css', label: 'Modern CSS / Grid', weight: 10 },
+      { key: 'bootstrap', label: 'Bootstrap / Responsive', weight: 10 },
+      { key: 'php', label: 'PHP Backend', weight: 12 },
+      { key: 'api', label: 'REST API Design', weight: 12 },
+      { key: 'saas', label: 'SaaS Architecture', weight: 15 },
+      { key: 'mvp', label: 'Rapid MVP Delivery', weight: 14 },
+      { key: 'dashboard', label: 'Analytics Dashboards', weight: 12 },
+      { key: 'sql', label: 'Relational SQL', weight: 11 },
+      { key: 'ai', label: 'AI / LLM Workflows', weight: 14 },
+      { key: 'frontend', label: 'Interactive UI/UX', weight: 12 },
+    ];
+
+    function loadFitPreset(key) {
+      document.getElementById('fit-jd-input').value = fitPresets[key];
+      analyzeJobFit(true);
+    }
+
+    function analyzeJobFit(notify = false) {
+      const text = document.getElementById('fit-jd-input').value.toLowerCase();
+      let matched = capabilityKeywords.filter((item) => text.includes(item.key));
+
+      if (matched.length === 0) {
+        matched = [
+          capabilityKeywords[0],
+          capabilityKeywords[2],
+          capabilityKeywords[4],
+          capabilityKeywords[8],
+        ];
+      }
+
+      const rawScore = 76 + Math.min(23, matched.reduce((acc, m) => acc + Math.ceil(m.weight / 3.5), 0));
+      const score = text.trim().length > 10 ? rawScore : 94;
+      const offset = 251.2 - (251.2 * score) / 100;
+
+      document.getElementById('fit-score-ring').style.strokeDashoffset = offset.toFixed(1);
+      document.getElementById('fit-score-text').textContent = score + '%';
+
+      const isEnterprise = text.includes('asp.net') || text.includes('c#');
+      document.getElementById('fit-role-title').textContent = isEnterprise
+        ? 'C# / ASP.NET MVC Systems Architect'
+        : 'Full-Stack SaaS & Interactive Engineer';
+
+      document.getElementById('fit-matched-skills').innerHTML = matched
+        .map((m) => `<span class="tech-pill border-[#C6F932]/50 text-[#C6F932]">✓ ${m.label}</span>`)
+        .join('');
+
+      document.getElementById('fit-architecture-note').textContent = isEnterprise
+        ? 'Recommend a layered ASP.NET MVC + C# service architecture with strongly-typed ViewModels, parameterized SQL queries, and a lightweight vanilla JS telemetry layer for sub-50ms interactions.'
+        : 'Recommend a modular component-driven front end paired with clean REST endpoints, local state caching, and rapid end-to-end deployment cycles.';
+
+      if (notify) showToast(`Fit analysis complete: ${score}% match`);
+    }
+
+    function copyCustomCoverNote() {
+      const role = document.getElementById('fit-role-title').textContent;
+      const score = document.getElementById('fit-score-text').textContent;
+      const note = `Hi there — I'm Faizan Hafeez, a Full-Stack & AI Software Developer (${score} stack match for your ${role} scope). I specialize in building fast, maintainable web systems using ASP.NET MVC, C#, PHP, JavaScript, HTML5/CSS3, and Bootstrap. I'd love to walk you through my live interactive architecture concepts and discuss your timeline. Best, Faizan Hafeez (faizanbajwa922@gmail.com)`;
+      copyTextToClipboard(note, 'Custom tailored proposal copied to clipboard!');
+    }
+
+    /* -----------------------------------------------------------
+       9. ★ LIVE SYSTEM ARCHITECTURE & LATENCY SIMULATOR
+       ----------------------------------------------------------- */
+    let simCacheEnabled = true;
+    let simBottleneckActive = false;
+    let simSpikeMultiplier = 1;
+    let latencyHistory = Array(28).fill(28);
+
+    function triggerTrafficSpike() {
+      simSpikeMultiplier = 5;
+      playChime(660, 0.15);
+      showToast('Traffic spike triggered: 6,200 req/s burst!');
+      setTimeout(() => {
+        simSpikeMultiplier = 1;
+      }, 4500);
+    }
+
+    function toggleSimCache() {
+      simCacheEnabled = !simCacheEnabled;
+      const btn = document.getElementById('sim-cache-btn');
+      const node = document.getElementById('node-redis');
+      const status = document.getElementById('node-redis-status');
+
+      if (simCacheEnabled) {
+        btn.textContent = '● Redis Cache: ON';
+        btn.className = 'px-4 py-2 rounded-lg bg-[#181822] border border-[#C6F932] text-[#C6F932] font-mono text-xs font-semibold transition-colors cursor-pointer';
+        node.className = 'p-4 rounded-lg bg-[#0B0B0F] border border-[#C6F932] text-center relative transition-colors';
+        status.textContent = 'HIT RATIO 94%';
+        status.className = 'font-mono text-[10px] text-[#C6F932] mt-1';
+      } else {
+        btn.textContent = '○ Redis Cache: OFF';
+        btn.className = 'px-4 py-2 rounded-lg bg-[#181822] border border-[#2B303E] text-gray-400 font-mono text-xs font-semibold transition-colors cursor-pointer';
+        node.className = 'p-4 rounded-lg bg-[#0B0B0F] border border-[#262A36] opacity-60 text-center relative transition-colors';
+        status.textContent = 'BYPASSED (0%)';
+        status.className = 'font-mono text-[10px] text-gray-400 mt-1';
+      }
+    }
+
+    function toggleSimBottleneck() {
+      simBottleneckActive = !simBottleneckActive;
+      const btn = document.getElementById('sim-db-btn');
+      const node = document.getElementById('node-sql');
+      const status = document.getElementById('node-sql-status');
+
+      if (simBottleneckActive) {
+        btn.textContent = '● DB Bottleneck: ACTIVE';
+        btn.className = 'px-4 py-2 rounded-lg bg-[#FF6B5B]/15 border border-[#FF6B5B] text-[#FF6B5B] font-mono text-xs font-semibold transition-colors cursor-pointer';
+        node.className = 'p-4 rounded-lg bg-[#0B0B0F] border border-[#FF6B5B] text-center relative transition-colors';
+        status.textContent = 'LOCK CONTENTION (190ms)';
+        status.className = 'font-mono text-[10px] text-[#FF6B5B] mt-1';
+      } else {
+        btn.textContent = '○ Inject DB Bottleneck';
+        btn.className = 'px-4 py-2 rounded-lg bg-[#181822] border border-[#2B303E] text-gray-300 hover:border-[#FF6B5B] font-mono text-xs font-semibold transition-colors cursor-pointer';
+        node.className = 'p-4 rounded-lg bg-[#0B0B0F] border border-[#262A36] text-center relative transition-colors';
+        status.textContent = 'HEALTHY (4ms)';
+        status.className = 'font-mono text-[10px] text-emerald-400 mt-1';
+      }
+    }
+
+    function spawnSimPacket() {
+      const pipeIdx = Math.floor(Math.random() * 5);
+      const pipe = document.getElementById(`pipe-${pipeIdx}`);
+      if (!pipe) return;
+      const pkt = document.createElement('span');
+      pkt.className = 'sim-packet';
+      pkt.style.backgroundColor = simBottleneckActive && pipeIdx >= 3 ? '#FF6B5B' : '#C6F932';
+      pkt.style.animationDuration = simBottleneckActive ? '0.9s' : '0.45s';
+      pipe.appendChild(pkt);
+      setTimeout(() => pkt.remove(), 950);
+    }
+
+    function startArchitectureSimulator() {
+      const sparkCanvas = document.getElementById('sim-sparkline');
+      if (!sparkCanvas) return;
+      const sctx = sparkCanvas.getContext('2d');
+
+      setInterval(() => {
+        spawnSimPacket();
+        if (simSpikeMultiplier > 1) {
+          spawnSimPacket();
+          spawnSimPacket();
+        }
+
+        let baseLatency = 24;
+        if (!simCacheEnabled) baseLatency += 48;
+        if (simBottleneckActive) baseLatency += simCacheEnabled ? 65 : 185;
+        if (simSpikeMultiplier > 1) baseLatency += simCacheEnabled ? 18 : 95;
+
+        const jitter = Math.floor((Math.random() - 0.5) * 8);
+        const p99 = Math.max(14, baseLatency + jitter);
+        const rps = (1220 + Math.floor(Math.random() * 90)) * simSpikeMultiplier;
+        const errRate = simBottleneckActive && !simCacheEnabled ? '2.40%' : simBottleneckActive ? '0.18%' : '0.01%';
+
+        const p99El = document.getElementById('sim-p99');
+        p99El.textContent = `${p99} ms`;
+        p99El.className = p99 > 110 ? 'text-base font-bold text-[#FF6B5B]' : 'text-base font-bold text-[#C6F932]';
+
+        document.getElementById('sim-rps').textContent = `${rps.toLocaleString()} req/s`;
+        const errEl = document.getElementById('sim-err');
+        errEl.textContent = errRate;
+        errEl.className = errRate === '0.01%' ? 'text-base font-bold text-emerald-400' : 'text-base font-bold text-[#FF6B5B]';
+
+        const statusText = document.getElementById('sim-status-text');
+        if (p99 > 110) {
+          statusText.textContent = 'Degraded — DB lock contention without cache shield';
+          statusText.className = 'text-[#FF6B5B]';
+        } else if (simSpikeMultiplier > 1) {
+          statusText.textContent = 'Absorbing 5x traffic spike via Redis & ASP.NET pool';
+          statusText.className = 'text-[#C6F932]';
+        } else {
+          statusText.textContent = 'Nominal — Sub-30ms edge responses';
+          statusText.className = 'text-[#C6F932]';
+        }
+
+        latencyHistory.push(p99);
+        latencyHistory.shift();
+
+        // Draw sparkline
+        const w = sparkCanvas.width;
+        const h = sparkCanvas.height;
+        sctx.clearRect(0, 0, w, h);
+        sctx.beginPath();
+        latencyHistory.forEach((val, idx) => {
+          const x = (idx / (latencyHistory.length - 1)) * w;
+          const y = h - Math.min(h - 4, (val / 320) * (h - 6)) - 3;
+          if (idx === 0) sctx.moveTo(x, y);
+          else sctx.lineTo(x, y);
+        });
+        sctx.strokeStyle = p99 > 110 ? '#FF6B5B' : '#C6F932';
+        sctx.lineWidth = 2;
+        sctx.stroke();
+      }, 450);
+    }
+
+    /* -----------------------------------------------------------
+       10. INTERACTIVE TERMINAL ("Talk to my terminal.")
+       ----------------------------------------------------------- */
+    const terminalCommands = {
+      help: () => `Available commands:
+  <span class="text-[#C6F932]">about</span>     — Who is Faizan Hafeez?
+  <span class="text-[#C6F932]">skills</span>    — Technical stack &amp; architecture strengths
+  <span class="text-[#C6F932]">projects</span>  — Highlighted web &amp; mobile concepts
+  <span class="text-[#C6F932]">fit</span>       — Jump to AI Recruiter &amp; Client Fit Analyzer
+  <span class="text-[#C6F932]">theme</span>     — Cycle Dev Era (2026 / 1999 CRT / CAD Blueprint)
+  <span class="text-[#C6F932]">sound</span>     — Toggle Procedural Web Audio UI Synth
+  <span class="text-[#C6F932]">hire</span>      — Open direct contact modal
+  <span class="text-[#C6F932]">clear</span>     — Clear terminal screen`,
+      about: () =>
+        `Faizan Hafeez — Full-Stack &amp; AI Software Developer based in Lahore, Pakistan. Focused on building clean ASP.NET MVC backends, snappy JavaScript interfaces, and intelligent product workflows.`,
+      skills: () =>
+        `Languages &amp; Frameworks: HTML5, CSS3, JavaScript (ES6+), Bootstrap, C#, ASP.NET MVC, PHP, REST APIs, and AI LLM integrations.`,
+      projects: () =>
+        `01. Core / Operations   [ASP.NET MVC, C#, JS]
+02. Wealth / Ledger     [HTML, CSS, JS]
+03. Commerce / Shelf    [PHP, JS, CSS]
+04. Insight / Analytics [ASP.NET, C#, JS]`,
+      whoami: () => `visitor@portfolio — Exploring Faizan Hafeez's interactive workspace (Local Sandbox).`,
+      fit: () => {
+        setTimeout(() => (location.href = '#fit-analyzer'), 250);
+        return `Navigating to AI Recruiter &amp; Client Fit Analyzer...`;
+      },
+      theme: () => {
+        cycleDevEra();
+        return `Switched Dev Era theme to <span class="text-[#C6F932]">${devEras[currentEraIdx].label}</span>.`;
+      },
+      sound: () => {
+        toggleAudioSynth();
+        return `UI Audio Synth is now <span class="text-[#C6F932]">${audioEnabled ? 'ON' : 'MUTED'}</span>.`;
+      },
+      hire: () => {
+        setTimeout(() => openContactModal(), 250);
+        return `Opening direct message modal for Faizan Hafeez...`;
+      },
+    };
+
+    function runTerminalCommand(rawCmd) {
+      const cmd = rawCmd.trim().toLowerCase();
+      const historyEl = document.getElementById('terminal-history');
+      const bodyEl = document.getElementById('terminal-body');
+
+      if (!cmd) return;
+      playUiClick();
+      if (cmd === 'clear') {
+        historyEl.innerHTML = '';
+        return;
+      }
+
+      const response = terminalCommands[cmd]
+        ? terminalCommands[cmd]()
+        : `Command not found: <span class="text-[#FF6B5B]">${cmd}</span>. Type <span class="text-[#C6F932]">"help"</span> to see available commands.`;
+
+      const entry = document.createElement('div');
+      entry.className = 'space-y-1';
+      entry.innerHTML = `
+        <div><span class="text-[#FF6B5B]">visitor@portfolio</span> <span class="text-gray-400">:</span> <span class="text-[#C6F932]">~$</span> <span class="text-white">${rawCmd}</span></div>
+        <div class="text-[#9CA3AF] whitespace-pre-line pl-2 border-l border-[#252936]">${response}</div>
+      `;
+      historyEl.appendChild(entry);
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+    }
+
+    const termInput = document.getElementById('terminal-input');
+    termInput.addEventListener('input', () => playKeystrokeSound());
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        runTerminalCommand(e.target.value);
+        e.target.value = '';
+      }
+    });
+
+    /* -----------------------------------------------------------
+       11. INTERACTIVE PHYSICS SKILL MAP ("Grab my stack.")
+       ----------------------------------------------------------- */
+    function initPhysicsSkillMap() {
+      const canvas = document.getElementById('skill-map-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+
+      const skillsData = [
+        { label: 'JavaScript', r: 46, freq: 523.25 },
+        { label: 'PHP', r: 34, freq: 587.33 },
+        { label: 'ASP.NET', r: 42, freq: 659.25 },
+        { label: 'ASP.NET MVC', r: 48, freq: 698.46 },
+        { label: 'C#', r: 32, freq: 783.99 },
+        { label: 'HTML', r: 35, freq: 880.0 },
+        { label: 'CSS', r: 34, freq: 987.77 },
+      ];
+
+      let nodes = [];
+      let draggedNode = null;
+      let hoveredNode = null;
+      let localMouse = { x: -999, y: -999 };
+      let lastChimeTime = 0;
+
+      function setupNodes() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = rect.width;
+        height = canvas.height = rect.height;
+
+        const cx = width / 2;
+        const cy = height / 2;
+        const ringRadius = Math.min(width, height) * 0.28;
+
+        nodes = skillsData.map((s, idx) => {
+          const angle = (idx / skillsData.length) * Math.PI * 2 - Math.PI / 2;
+          return {
+            ...s,
+            r: width < 520 ? s.r * 0.78 : s.r,
+            homeX: cx + Math.cos(angle) * ringRadius,
+            homeY: cy + Math.sin(angle) * ringRadius,
+            x: cx + Math.cos(angle) * ringRadius,
+            y: cy + Math.sin(angle) * ringRadius,
+            vx: 0,
+            vy: 0,
+          };
+        });
+      }
+
+      setupNodes();
+      window.addEventListener('resize', setupNodes);
+
+      function getPointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function onDown(e) {
+        const pos = getPointerPos(e);
+        localMouse = pos;
+        for (let i = nodes.length - 1; i >= 0; i--) {
+          const n = nodes[i];
+          if (Math.hypot(pos.x - n.x, pos.y - n.y) <= n.r) {
+            draggedNode = n;
+            playChime(n.freq, 0.12);
+            break;
+          }
+        }
+      }
+
+      function onMove(e) {
+        const pos = getPointerPos(e);
+        localMouse = pos;
+        if (draggedNode) {
+          draggedNode.x = pos.x;
+          draggedNode.y = pos.y;
+          draggedNode.vx = 0;
+          draggedNode.vy = 0;
+        }
+      }
+
+      function onUp() {
+        draggedNode = null;
+      }
+
+      canvas.addEventListener('mousedown', onDown);
+      canvas.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+
+      canvas.addEventListener('touchstart', onDown, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (draggedNode) e.preventDefault();
+        onMove(e);
+      }, { passive: false });
+      window.addEventListener('touchend', onUp);
+
+      function step() {
+        ctx.clearRect(0, 0, width, height);
+        hoveredNode = null;
+
+        nodes.forEach((n) => {
+          const distCursor = Math.hypot(localMouse.x - n.x, localMouse.y - n.y);
+          if (distCursor <= n.r) hoveredNode = n;
+
+          if (n !== draggedNode) {
+            const ax = (n.homeX - n.x) * 0.025;
+            const ay = (n.homeY - n.y) * 0.025;
+            n.vx = (n.vx + ax) * 0.88;
+            n.vy = (n.vy + ay) * 0.88;
+
+            if (distCursor < 110 && distCursor > 0) {
+              n.vx += ((n.x - localMouse.x) / distCursor) * 0.45;
+              n.vy += ((n.y - localMouse.y) / distCursor) * 0.45;
+            }
+
+            n.x += n.vx;
+            n.y += n.vy;
+          }
+        });
+
+        // Elastic node-to-node collisions + harmonic chimes
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i];
+            const b = nodes[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+            const minDist = a.r + b.r + 4;
+            if (dist < minDist && dist > 0) {
+              const overlap = (minDist - dist) * 0.5;
+              const nx = dx / dist;
+              const ny = dy / dist;
+              if (a !== draggedNode) { a.x -= nx * overlap; a.y -= ny * overlap; }
+              if (b !== draggedNode) { b.x += nx * overlap; b.y += ny * overlap; }
+
+              const now = performance.now();
+              if (now - lastChimeTime > 160) {
+                playChime(b.freq, 0.1);
+                lastChimeTime = now;
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          const b = nodes[(i + 1) % nodes.length];
+          const c = nodes[(i + 2) % nodes.length];
+
+          [b, c].forEach((target, idx) => {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(target.x, target.y);
+            ctx.strokeStyle = idx === 0 ? 'rgba(198, 249, 50, 0.24)' : 'rgba(255, 255, 255, 0.06)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          });
+        }
+
+        nodes.forEach((n) => {
+          const isActive = n === draggedNode || n === hoveredNode;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = isActive ? '#1C2218' : '#181822';
+          ctx.fill();
+          ctx.lineWidth = isActive ? 1.8 : 1;
+          ctx.strokeStyle = isActive ? '#C6F932' : '#2B303E';
+          ctx.stroke();
+
+          ctx.fillStyle = isActive ? '#C6F932' : '#F4F5F8';
+          ctx.font = `600 ${width < 520 ? '10px' : '11px'} Space Grotesk, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(n.label, n.x, n.y);
+        });
+
+        requestAnimationFrame(step);
+      }
+      step();
+    }
+
+    /* -----------------------------------------------------------
+       12. LIVE SANDBOXED CODE PLAYGROUND
+       ----------------------------------------------------------- */
+    const playgroundStarters = {
+      glass: {
+        html: `<div class="card">
+  <span class="badge">CONCEPT / EXPLORATION</span>
+  <h2>Hello, world</h2>
+  <p>Edit this code and watch it update live.</p>
+  <button onclick="this.textContent='Tapped!'">Tap me</button>
+</div>`,
+        css: `body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #182315 0%, #0D110E 100%);
+  font-family: sans-serif;
+  color: #fff;
+}
+.card {
+  width: 240px;
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(198, 249, 50, 0.35);
+  text-align: center;
+}
+.badge {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #C6F932;
+  font-weight: 700;
+}
+h2 { margin: 12px 0 8px; font-size: 22px; }
+p { margin: 0 0 20px; font-size: 12px; color: #9CA3AF; }
+button {
+  background: #C6F932;
+  color: #0B0B0F;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}`,
+      },
+      spinner: {
+        html: `<div class="wrap">
+  <div class="ring"></div>
+  <p>SYNCING NODE...</p>
+</div>`,
+        css: `body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0D110E;
+  font-family: monospace;
+  color: #C6F932;
+}
+.wrap { text-align: center; }
+.ring {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  border: 3px solid rgba(198,249,50,0.2);
+  border-top-color: #C6F932;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }`,
+      },
+      chart: {
+        html: `<div class="bars">
+  <div style="height:40%"></div>
+  <div style="height:75%"></div>
+  <div style="height:55%"></div>
+  <div style="height:95%"></div>
+  <div style="height:68%"></div>
+</div>`,
+        css: `body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0D110E;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 120px;
+}
+.bars div {
+  width: 24px;
+  background: #C6F932;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease;
+}
+.bars div:hover { background: #FF6B5B; }`,
+      },
+    };
+
+    let currentStarterKey = 'glass';
+    let activeEditorTab = 'html';
+    let editorState = {
+      html: playgroundStarters.glass.html,
+      css: playgroundStarters.glass.css,
+    };
+
+    function switchPlaygroundTab(tab) {
+      activeEditorTab = tab;
+      document.getElementById('playground-editor').value = editorState[tab];
+
+      const htmlBtn = document.getElementById('tab-html');
+      const cssBtn = document.getElementById('tab-css');
+      if (tab === 'html') {
+        htmlBtn.className = 'pb-1.5 border-b-2 border-[#C6F932] text-[#C6F932] font-medium cursor-pointer';
+        cssBtn.className = 'pb-1.5 border-b-2 border-transparent text-[#7B8191] hover:text-white cursor-pointer';
+      } else {
+        cssBtn.className = 'pb-1.5 border-b-2 border-[#C6F932] text-[#C6F932] font-medium cursor-pointer';
+        htmlBtn.className = 'pb-1.5 border-b-2 border-transparent text-[#7B8191] hover:text-white cursor-pointer';
+      }
+    }
+
+    function handlePlaygroundInput() {
+      editorState[activeEditorTab] = document.getElementById('playground-editor').value;
+      runPlaygroundCode();
+    }
+
+    function runPlaygroundCode() {
+      const iframe = document.getElementById('playground-iframe');
+      const doc = `<!DOCTYPE html><html><head><style>${editorState.css}</style></head><body>${editorState.html}</body></html>`;
+      iframe.srcdoc = doc;
+    }
+
+    function loadPlaygroundStarter(key) {
+      currentStarterKey = key;
+      editorState = {
+        html: playgroundStarters[key].html,
+        css: playgroundStarters[key].css,
+      };
+      document.getElementById('playground-editor').value = editorState[activeEditorTab];
+      runPlaygroundCode();
+    }
+
+    function resetPlaygroundCode() {
+      loadPlaygroundStarter(currentStarterKey);
+      showToast('Playground reset to starter');
+    }
+
+    /* -----------------------------------------------------------
+       13. INTERACTIVE STACK RECOMMENDER ("Build your stack.")
+       ----------------------------------------------------------- */
+    const wizardSteps = [
+      {
+        step: 1,
+        question: 'What are you building?',
+        options: ['A website', 'A web application', 'A mobile app concept', 'A backend / API'],
+      },
+      {
+        step: 2,
+        question: 'What is the target scale?',
+        options: ['MVP / Prototype', 'Growing SaaS / Startup', 'Enterprise Platform', 'Internal Tool'],
+      },
+      {
+        step: 3,
+        question: 'What matters most?',
+        options: ['Speed to launch', 'Scalability & Performance', 'Rich UI / Interactivity', 'Security & Reliability'],
+      },
+    ];
+    let wizardAnswers = [];
+
+    function renderWizard() {
+      const container = document.getElementById('wizard-content');
+      const currentIdx = wizardAnswers.length;
+
+      [1, 2, 3].forEach((num) => {
+        const tab = document.getElementById(`wizard-tab-${num}`);
+        const badge = document.getElementById(`wizard-badge-${num}`);
+        if (num - 1 <= currentIdx) {
+          tab.className = 'px-4 sm:px-6 py-3.5 border-r border-[#1E212B] flex items-center gap-2.5 text-[#C6F932]';
+          badge.className = 'w-4 h-4 rounded-full bg-[#C6F932] text-[#0B0B0F] font-bold flex items-center justify-center text-[10px]';
+        } else {
+          tab.className = 'px-4 sm:px-6 py-3.5 border-r border-[#1E212B] flex items-center gap-2.5 text-[#6B7280]';
+          badge.className = 'w-4 h-4 rounded-full bg-[#22222E] text-[#8B90A0] font-bold flex items-center justify-center text-[10px]';
+        }
+      });
+
+      if (currentIdx < 3) {
+        const stepObj = wizardSteps[currentIdx];
+        container.innerHTML = `
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-6">${stepObj.question}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${stepObj.options
+              .map(
+                (opt) => `
+              <button onclick="playUiClick(); selectWizardOption('${opt}')" class="group px-5 py-4 rounded-sm bg-[#16161F] border border-[#242834] hover:border-[#C6F932] text-left flex items-center justify-between text-sm text-gray-200 hover:text-white transition-all cursor-pointer">
+                <span>${opt}</span>
+                <span class="text-[#8B90A0] group-hover:text-[#C6F932] group-hover:translate-x-1 transition-all">→</span>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+      } else {
+        const [type, scale, priority] = wizardAnswers;
+        const recommendedTags =
+          type.includes('backend') || scale.includes('Enterprise')
+            ? ['C#', 'ASP.NET MVC', 'SQL Server', 'REST API', 'JavaScript']
+            : type.includes('mobile')
+            ? ['JavaScript', 'REST API', 'ASP.NET Core', 'CSS Grid']
+            : ['HTML5', 'CSS3', 'JavaScript', 'ASP.NET MVC', 'AI APIs'];
+
+        const blueprintSummary = `ARCHITECTURE BLUEPRINT (${type} · ${scale})\nPriority: ${priority}\nStack: ${recommendedTags.join(' + ')}\nPrepared by Faizan Hafeez (faizanbajwa922@gmail.com)`;
+
+        container.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-[#C6F932]">RECOMMENDED ARCHITECTURE</p>
+              <h3 class="text-2xl font-bold text-white mt-1">${type} · ${scale}</h3>
+              <p class="text-sm text-[#8B90A0] mt-2 max-w-2xl">
+                Optimized for <strong class="text-white">${priority}</strong>: modular front-end state paired with strongly-typed server endpoints and zero-bloat asset delivery.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                ${recommendedTags.map((t) => `<span class="tech-pill border-[#C6F932]/40 text-white">${t}</span>`).join('')}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button onclick="playUiClick(); copyTextToClipboard(\`${blueprintSummary}\`, 'Architecture blueprint copied!')" class="px-4 py-3 rounded bg-[#C6F932] text-[#0B0B0F] font-mono text-xs font-bold cursor-pointer">
+                Copy Blueprint 📋
+              </button>
+              <button onclick="playUiClick(); resetWizard()" class="px-4 py-3 rounded bg-[#181822] border border-[#2B303E] hover:border-[#C6F932] text-xs font-mono text-[#C6F932] cursor-pointer">
+                Start over ↺
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function selectWizardOption(opt) {
+      wizardAnswers.push(opt);
+      renderWizard();
+    }
+
+    function resetWizard() {
+      wizardAnswers = [];
+      renderWizard();
+    }
+
+    /* -----------------------------------------------------------
+       14. JOURNEY GIT DIFF EXPANDER & ANIMATED STAT COUNTERS
+       ----------------------------------------------------------- */
+    function toggleCommitDiff(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function initStatCounters() {
+      const counters = document.querySelectorAll('.stat-counter');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.dataset.target, 10);
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 24));
+            const timer = setInterval(() => {
+              current += step;
+              if (current >= target) {
+                el.textContent = target;
+                clearInterval(timer);
+              } else {
+                el.textContent = current;
+              }
+            }, 30);
+            observer.unobserve(el);
+          });
+        },
+        { threshold: 0.4 }
+      );
+      counters.forEach((c) => observer.observe(c));
+    }
+
+    /* -----------------------------------------------------------
+       15. MODALS: COMMAND PALETTE, CONTACT, LIVE GRIDSMITH & LIMEKIT
+       ----------------------------------------------------------- */
+    const commandItems = [
+      { label: 'Jump to Selected Web Work', shortcut: '01', action: () => (location.href = '#work') },
+      { label: 'Jump to Mobile App Concepts', shortcut: '02', action: () => (location.href = '#mobile') },
+      { label: 'Jump to Products & Kits', shortcut: '03', action: () => (location.href = '#products') },
+      { label: 'Launch AI Recruiter & Client Fit Analyzer', shortcut: 'AI', action: () => (location.href = '#fit-analyzer') },
+      { label: 'Open Live System Latency Simulator', shortcut: 'SIM', action: () => (location.href = '#architecture-sim') },
+      { label: 'Open Interactive Terminal', shortcut: '>_', action: () => (location.href = '#terminal') },
+      { label: 'Toggle X-Ray DOM & CSS Inspector', shortcut: 'XRAY', action: () => toggleXrayMode() },
+      { label: 'Switch Dev Era Theme (2026 / CRT / CAD)', shortcut: 'ERA', action: () => cycleDevEra() },
+      { label: 'Contact Faizan Hafeez', shortcut: '↗', action: () => openContactModal() },
+    ];
+
+    function openCommandPalette() {
+      document.getElementById('command-modal').classList.remove('hidden');
+      const input = document.getElementById('command-search');
+      input.value = '';
+      filterCommandItems();
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeCommandPalette() {
+      document.getElementById('command-modal').classList.add('hidden');
+    }
+
+    function filterCommandItems() {
+      const q = document.getElementById('command-search').value.toLowerCase();
+      const list = document.getElementById('command-list');
+      const filtered = commandItems.filter((item) => item.label.toLowerCase().includes(q));
+      list.innerHTML = filtered
+        .map(
+          (item, idx) => `
+          <button onclick="executeCommand(${idx})" class="w-full px-3.5 py-2.5 text-left flex items-center justify-between text-xs sm:text-sm text-gray-200 hover:bg-[#1A1D26] hover:text-[#C6F932] rounded transition-colors cursor-pointer">
+            <span>${item.label}</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#0B0B0F] border border-[#242834] text-[#8B90A0]">${item.shortcut}</span>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function executeCommand(idx) {
+      const q = document.getElementById('command-search').value.toLowerCase();
+      const filtered = commandItems.filter((item) => item.label.toLowerCase().includes(q));
+      closeCommandPalette();
+      if (filtered[idx]) filtered[idx].action();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const modal = document.getElementById('command-modal');
+        modal.classList.contains('hidden') ? openCommandPalette() : closeCommandPalette();
+      } else if (e.key === 'Escape') {
+        closeCommandPalette();
+        closeContactModal();
+        closeDetailModal();
+        if (xrayActive) toggleXrayMode();
+      }
+    });
+
+    function openContactModal() {
+      document.getElementById('contact-modal').classList.remove('hidden');
+    }
+    function closeContactModal() {
+      document.getElementById('contact-modal').classList.add('hidden');
+    }
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      closeContactModal();
+      e.target.reset();
+      showToast('Message sent to Faizan Hafeez!');
+    }
+
+    /* Live Interactive Gridsmith Modal */
+    function openGridsmithModal() {
+      document.getElementById('detail-badge').textContent = 'P1 / TOOL — CONCEPT / EXPLORATION';
+      document.getElementById('detail-title').textContent = 'Gridsmith Live Builder';
+      document.getElementById('detail-body').innerHTML = `
+        <div class="grid grid-cols-3 gap-3 font-mono text-xs">
+          <div>
+            <label class="text-[10px] text-gray-400 block mb-1">COLUMNS: <span id="gs-cols-val" class="text-[#C6F932]">3</span></label>
+            <input id="gs-cols" type="range" min="1" max="5" value="3" oninput="updateGridsmithPreview()" class="w-full accent-[#C6F932]" />
+          </div>
+          <div>
+            <label class="text-[10px] text-gray-400 block mb-1">ROWS: <span id="gs-rows-val" class="text-[#C6F932]">2</span></label>
+            <input id="gs-rows" type="range" min="1" max="4" value="2" oninput="updateGridsmithPreview()" class="w-full accent-[#C6F932]" />
+          </div>
+          <div>
+            <label class="text-[10px] text-gray-400 block mb-1">GAP: <span id="gs-gap-val" class="text-[#C6F932]">12px</span></label>
+            <input id="gs-gap" type="range" min="4" max="24" value="12" oninput="updateGridsmithPreview()" class="w-full accent-[#C6F932]" />
+          </div>
+        </div>
+        <div id="gs-preview-box" class="p-4 rounded-lg bg-[#0B0B0F] border border-[#22222E] min-h-[140px]" style="display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(2, 1fr); gap:12px;">
+          <div class="rounded bg-[#C6F932]/20 border border-[#C6F932]/50 flex items-center justify-center font-mono text-xs text-[#C6F932] p-3">01</div>
+          <div class="rounded bg-[#C6F932]/20 border border-[#C6F932]/50 flex items-center justify-center font-mono text-xs text-[#C6F932] p-3">02</div>
+          <div class="rounded bg-[#C6F932]/20 border border-[#C6F932]/50 flex items-center justify-center font-mono text-xs text-[#C6F932] p-3">03</div>
+          <div class="rounded bg-[#C6F932]/20 border border-[#C6F932]/50 flex items-center justify-center font-mono text-xs text-[#C6F932] p-3">04</div>
+          <div class="rounded bg-[#C6F932]/20 border border-[#C6F932]/50 flex items-center justify-center font-mono text-xs text-[#C6F932] p-3">05</div>
+          <div class="rounded bg-[#C6F932]/20 border border-[#C6F932]/50 flex items-center justify-center font-mono text-xs text-[#C6F932] p-3">06</div>
+        </div>
+        <div class="flex items-center justify-between gap-3 p-3 rounded bg-[#0B0B0F] border border-[#22222E] font-mono text-xs">
+          <code id="gs-css-out" class="text-[#C6F932] truncate">display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;</code>
+          <button onclick="copyTextToClipboard(document.getElementById('gs-css-out').textContent, 'CSS Grid snippet copied!')" class="px-3 py-1.5 rounded bg-[#C6F932] text-[#0B0B0F] font-bold shrink-0 cursor-pointer">Copy CSS</button>
+        </div>
+      `;
+      document.getElementById('detail-tags').innerHTML = ['HTML', 'CSS Grid', 'JavaScript'].map((t) => `<span class="tech-pill">${t}</span>`).join('');
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function updateGridsmithPreview() {
+      const cols = parseInt(document.getElementById('gs-cols').value, 10);
+      const rows = parseInt(document.getElementById('gs-rows').value, 10);
+      const gap = parseInt(document.getElementById('gs-gap').value, 10);
+
+      document.getElementById('gs-cols-val').textContent = cols;
+      document.getElementById('gs-rows-val').textContent = rows;
+      document.getElementById('gs-gap-val').textContent = gap + 'px';
+
+      const box = document.getElementById('gs-preview-box');
+      box.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      box.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+      box.style.gap = `${gap}px`;
+
+      const total = cols * rows;
+      box.innerHTML = Array.from({ length: total }, (_, i) => `<div class="rounded bg-[#C6F932]/20 border border-[#C6F932]/50 flex items-center justify-center font-mono text-xs text-[#C6F932] p-3">0${i + 1}</div>`).join('');
+      document.getElementById('gs-css-out').textContent = `display: grid; grid-template-columns: repeat(${cols}, 1fr); grid-template-rows: repeat(${rows}, 1fr); gap: ${gap}px;`;
+    }
+
+    /* Live Interactive Limekit Modal */
+    function openLimekitModal() {
+      document.getElementById('detail-badge').textContent = 'P2 / UI-KIT — CONCEPT / EXPLORATION';
+      document.getElementById('detail-title').textContent = 'Limekit Component Showcase';
+      document.getElementById('detail-body').innerHTML = `
+        <p class="text-xs text-[#8B90A0]">Interactive dark-mode primitives built around <code class="text-[#C6F932]">#0B0B0F</code> obsidian and <code class="text-[#C6F932]">#C6F932</code> electric lime:</p>
+        <div class="p-5 rounded-lg bg-[#0B0B0F] border border-[#22222E] space-y-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="playUiClick(); showToast('Primary CTA clicked')" class="px-4 py-2 rounded bg-[#C6F932] text-[#0B0B0F] font-semibold text-xs cursor-pointer">Primary Action</button>
+            <button onclick="playUiClick(); showToast('Secondary Outline clicked')" class="px-4 py-2 rounded border border-[#C6F932] text-[#C6F932] font-mono text-xs cursor-pointer">Outline Token</button>
+            <button onclick="playUiClick(); showToast('Coral Alert clicked')" class="px-4 py-2 rounded bg-[#FF6B5B] text-white font-semibold text-xs cursor-pointer">Destructive</button>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded bg-[#13131A] border border-[#22222E]">
+            <span class="font-mono text-xs text-white">Realtime Telemetry Sync</span>
+            <input type="checkbox" checked onchange="playUiClick()" class="w-4 h-4 accent-[#C6F932] cursor-pointer" />
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-tags').innerHTML = ['HTML5', 'CSS3', 'Design Tokens'].map((t) => `<span class="tech-pill">${t}</span>`).join('');
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    const detailCatalog = {
+      core: {
+        badge: '01 / ENTERPRISE SYSTEM — CONCEPT / EXPLORATION',
+        title: 'Core / Operations',
+        body: '<p>An enterprise workflow and operational telemetry suite engineered in ASP.NET MVC and C#. Automates multi-stage approval pipelines, live queue dispatching, and role-based audit logging.</p><p>Designed for high-throughput teams needing deterministic state transitions and sub-50ms dashboard queries.</p>',
+        tags: ['ASP.NET MVC', 'C#', 'JavaScript', 'SQL'],
+      },
+      wealth: {
+        badge: '02 / CLIENT PORTFOLIO — CONCEPT / EXPLORATION',
+        title: 'Wealth / Ledger',
+        body: '<p>A client portfolio and relational analytics platform built for wealth advisors. Visualizes asset allocation across equities, fixed income, and cash reserves with instant rebalancing previews.</p>',
+        tags: ['HTML', 'CSS', 'JavaScript'],
+      },
+      shelf: {
+        badge: '03 / CONCEPT / EXPLORATION',
+        title: 'Commerce / Shelf',
+        body: '<p>A clean, zero-friction storefront concept featuring instant client-side filtering, category pills, and lightweight cart state management.</p>',
+        tags: ['PHP', 'JavaScript', 'CSS'],
+      },
+      insight: {
+        badge: '04 / CONCEPT / EXPLORATION',
+        title: 'Insight / Analytics',
+        body: '<p>Transforms raw telemetry events into crisp KPI cards, conversion velocity bars, and acquisition channel breakdowns without heavy charting dependencies.</p>',
+        tags: ['ASP.NET', 'C#', 'JavaScript'],
+      },
+      pagefold: {
+        badge: 'P3 / TEMPLATE — CONCEPT / EXPLORATION',
+        title: 'Pagefold — Landing Page Template',
+        body: '<p>A modular, responsive single-page layout engineered for rapid product launches and developer tools.</p>',
+        tags: ['HTML', 'CSS', 'JavaScript'],
+      },
+      snipnet: {
+        badge: 'P4 / PLUGIN — CONCEPT / EXPLORATION',
+        title: 'Snipnet — Code Snippet Vault',
+        body: '<p>Local-first snippet organizer with instant fuzzy search, tag filtering, and one-click clipboard copy.</p>',
+        tags: ['JavaScript', 'CSS'],
+      },
+    };
+
+    function openProjectModal(key) {
+      openDetailByKey(key);
+    }
+    function openProductModal(key) {
+      openDetailByKey(key);
+    }
+    function openDetailByKey(key) {
+      const item = detailCatalog[key];
+      if (!item) return;
+      document.getElementById('detail-badge').textContent = item.badge;
+      document.getElementById('detail-title').textContent = item.title;
+      document.getElementById('detail-body').innerHTML = item.body;
+      document.getElementById('detail-tags').innerHTML = item.tags.map((t) => `<span class="tech-pill">${t}</span>`).join('');
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    /* -----------------------------------------------------------
+       INITIALIZE ALL MODULES ON LOAD
+       ----------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLahoreClock();
+      setInterval(updateLahoreClock, 15000);
+      requestAnimationFrame(updateFpsLoop);
+      initConstellationCanvas();
+      filterShelfProducts();
+      initPhysicsSkillMap();
+      loadPlaygroundStarter('glass');
+      renderWizard();
+      loadFitPreset('saas');
+      startArchitectureSimulator();
+      initStatCounters();
+    });
+  </script>
+</body>
+</html>
